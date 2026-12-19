@@ -16,7 +16,7 @@ const coreDir = resolve(root, 'packages/core');
 const tempDir = mkdtempSync(join(tmpdir(), 'vf-core-smoke-'));
 
 try {
-  // Pack @voiceflow-rn/core into tempDir (no publish, no workspace pollution)
+  // Pack @shubhamnavadiya/voice-flow-core into tempDir (no publish, no workspace pollution)
   const pnpmBin = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
   execFileSync(pnpmBin, ['pack', '--pack-destination', tempDir], {
     cwd: coreDir,
@@ -25,7 +25,7 @@ try {
   });
 
   const pkg = JSON.parse(readFileSync(resolve(coreDir, 'package.json'), 'utf8'));
-  const tgzName = `voiceflow-rn-core-${pkg.version}.tgz`;
+  const tgzName = `shubhamnavadiya-voice-flow-core-${pkg.version}.tgz`;
   const tgzPath = join(tempDir, tgzName);
   if (!existsSync(tgzPath)) {
     throw new Error(`Expected tarball not found: ${tgzPath}`);

@@ -58,3 +58,4 @@ Desktop.ini
 # Tarball smoke artifacts
 *.tgz
 .tmp/
+release-artifacts/

@@ -1,6 +1,6 @@
 # Provider Contract Specification
 
-`@voiceflow-rn/core` defines the provider-independent contract implemented by `@voiceflow-rn/adapter-mock` and all future AI voice/text adapters.
+`@shubhamnavadiya/voice-flow-core` defines the provider-independent contract implemented by `@shubhamnavadiya/voice-flow-adapter-mock` and all future AI voice/text adapters.
 
 ## Interfaces
 
@@ -23,14 +23,14 @@ Phase 0 `VoiceProvider` / `ProviderSession` contracts remain exported unchanged 
 
 ## Capabilities (`ExtendedProviderCapabilities`)
 
-| Capability            | Meaning                                          | `@voiceflow-rn/adapter-mock` |
-| --------------------- | ------------------------------------------------ | ---------------------------- |
-| `text`                | Accepts scripted/live text input                 | `true`                       |
-| `audio`               | Real microphone/audio streaming                  | `false`                      |
-| `partialTranscript`   | Emits transient partial transcript events        | `true` (simulated fixtures)  |
-| `finalTranscript`     | Emits final transcript events                    | `true` (simulated fixtures)  |
-| `structuredProposals` | Emits `ProposalEnvelope` updates                 | `true`                       |
-| `contextUpdates`      | Accepts sanitized `ProviderContextUpdatePayload` | `true`                       |
+| Capability            | Meaning                                          | `@shubhamnavadiya/voice-flow-adapter-mock` |
+| --------------------- | ------------------------------------------------ | ------------------------------------------ |
+| `text`                | Accepts scripted/live text input                 | `true`                                     |
+| `audio`               | Real microphone/audio streaming                  | `false`                                    |
+| `partialTranscript`   | Emits transient partial transcript events        | `true` (simulated fixtures)                |
+| `finalTranscript`     | Emits final transcript events                    | `true` (simulated fixtures)                |
+| `structuredProposals` | Emits `ProposalEnvelope` updates                 | `true`                                     |
+| `contextUpdates`      | Accepts sanitized `ProviderContextUpdatePayload` | `true`                                     |
 
 Unsupported operations MUST reject with `ProviderSdkError(UNSUPPORTED_CAPABILITY)` — never silently resolve.
 

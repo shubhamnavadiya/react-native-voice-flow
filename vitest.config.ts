@@ -4,12 +4,15 @@ import { resolve } from 'node:path';
 export default defineConfig({
   resolve: {
     alias: {
-      '@voiceflow-rn/core': resolve(import.meta.dirname, 'packages/core/src/index.ts'),
-      '@voiceflow-rn/adapter-mock': resolve(
+      '@shubhamnavadiya/voice-flow-core': resolve(
+        import.meta.dirname,
+        'packages/core/src/index.ts',
+      ),
+      '@shubhamnavadiya/voice-flow-adapter-mock': resolve(
         import.meta.dirname,
         'packages/adapter-mock/src/index.ts',
       ),
-      '@voiceflow-rn/react-native': resolve(
+      '@shubhamnavadiya/react-native-voice-flow': resolve(
         import.meta.dirname,
         'packages/react-native/src/index.ts',
       ),

@@ -5,9 +5,9 @@
     "jsx": "react-jsx",
     "types": ["node"],
     "paths": {
-      "@voiceflow-rn/core": ["./packages/core/src/index.ts"],
-      "@voiceflow-rn/adapter-mock": ["./packages/adapter-mock/src/index.ts"],
-      "@voiceflow-rn/react-native": ["./packages/react-native/src/index.ts"]
+      "@shubhamnavadiya/voice-flow-core": ["./packages/core/src/index.ts"],
+      "@shubhamnavadiya/voice-flow-adapter-mock": ["./packages/adapter-mock/src/index.ts"],
+      "@shubhamnavadiya/react-native-voice-flow": ["./packages/react-native/src/index.ts"]
     }
   },
   "include": ["tests/**/*.ts", "packages/*/tests/**/*.ts", "vitest.config.ts"]

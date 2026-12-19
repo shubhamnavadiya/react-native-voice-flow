@@ -8,7 +8,7 @@ import {
   isValueEmpty,
   validateAndNormalizePhone,
   validateFieldValue,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 describe('validation engine', () => {
   it('handles string required, whitespace, and length boundaries without silent truncation', () => {

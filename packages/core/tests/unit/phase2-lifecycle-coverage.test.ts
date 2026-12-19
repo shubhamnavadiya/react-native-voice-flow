@@ -3,7 +3,7 @@ import {
   PROVIDER_FAILURE_SCENARIO,
   createMockProvider,
   defineMockScenario,
-} from '@voiceflow-rn/adapter-mock';
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
 import {
   PROVIDER_ERROR_CODES,
   createConversationController,
@@ -14,7 +14,7 @@ import {
   waitWithAbort,
   type SchedulerPort,
   type TimerHandle,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 function createFakeScheduler(): SchedulerPort & {
   advanceBy(ms: number): Promise<void>;

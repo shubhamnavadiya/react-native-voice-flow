@@ -1,8 +1,8 @@
 # Security Guide (Core Engine — Phase 1)
 
-This document summarizes the security controls implemented inside `@voiceflow-rn/core` and the boundaries that remain the host application's responsibility. See [THREAT_MODEL.md](THREAT_MODEL.md) for the full threat matrix.
+This document summarizes the security controls implemented inside `@shubhamnavadiya/voice-flow-core` and the boundaries that remain the host application's responsibility. See [THREAT_MODEL.md](THREAT_MODEL.md) for the full threat matrix.
 
-## Implemented Mitigations in `@voiceflow-rn/core`
+## Implemented Mitigations in `@shubhamnavadiya/voice-flow-core`
 
 - **Prototype pollution defense**: Explicit rejection of `__proto__`, `constructor`, and `prototype`; null-prototype frozen records (`toSafeFrozenRecord`); `Object.defineProperty` assignment.
 - **No dynamic code execution**: Zero `eval`, `new Function`, or untrusted regex compilation.

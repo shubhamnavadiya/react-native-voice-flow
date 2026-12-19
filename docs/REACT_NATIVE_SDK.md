@@ -1,15 +1,15 @@
-# React Native SDK Guide (`@voiceflow-rn/react-native`)
+# React Native SDK Guide (`@shubhamnavadiya/react-native-voice-flow`)
 
-> Status: **`sdk-ready-mock-only`** (`0.0.0`, `"private": true`, provisional `@voiceflow-rn` scope — not yet published to npm).
+> Status: **`sdk-ready-mock-only`** (`0.1.0-beta.1`, `@shubhamnavadiya/react-native-voice-flow`, beta prerelease — device untested).
 > **Device Status:** Android Hermes Metro export verified; **no physical Android or iOS device test executed yet.**
 
-`@voiceflow-rn/react-native` provides headless React hooks and optional customizable React Native UI components bound to `@voiceflow-rn/core` and `ConversationController` via `useSyncExternalStore`.
+`@shubhamnavadiya/react-native-voice-flow` provides headless React hooks and optional customizable React Native UI components bound to `@shubhamnavadiya/voice-flow-core` and `ConversationController` via `useSyncExternalStore`.
 
 ## Peer Dependencies
 
 - `react`: `^19.3.0` (tested: `19.3.0`)
 - `react-native`: `>=0.88.0 <0.89.0` (tested: `0.88.2`)
-- Runtime dependency: `@voiceflow-rn/core` (zero Redux, Zustand, navigation, icon, font, or animation dependencies)
+- Runtime dependency: `@shubhamnavadiya/voice-flow-core` (zero Redux, Zustand, navigation, icon, font, or animation dependencies)
 
 ## Local Workspace Integration
 
@@ -17,9 +17,9 @@ Inside this monorepo, `examples/expo-demo` depends on:
 
 ```json
 {
-  "@voiceflow-rn/core": "workspace:*",
-  "@voiceflow-rn/adapter-mock": "workspace:*",
-  "@voiceflow-rn/react-native": "workspace:*"
+  "@shubhamnavadiya/voice-flow-core": "workspace:*",
+  "@shubhamnavadiya/voice-flow-adapter-mock": "workspace:*",
+  "@shubhamnavadiya/react-native-voice-flow": "workspace:*"
 }
 ```
 
@@ -31,9 +31,12 @@ import {
   VoiceForm,
   ReviewSummary,
   ConversationPanel,
-} from '@voiceflow-rn/react-native';
-import { createMockProvider, REGISTRATION_SCENARIO } from '@voiceflow-rn/adapter-mock';
-import { defineSchema } from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/react-native-voice-flow';
+import {
+  createMockProvider,
+  REGISTRATION_SCENARIO,
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
+import { defineSchema } from '@shubhamnavadiya/voice-flow-core';
 
 const schema = defineSchema({
   id: 'registration',

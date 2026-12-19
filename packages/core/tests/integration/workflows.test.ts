@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createFormEngine } from '@voiceflow-rn/core';
+import { createFormEngine } from '@shubhamnavadiya/voice-flow-core';
 import { FIELD_SERVICE_SCHEMA, REGISTRATION_SCHEMA } from '../fixtures/synthetic-schemas.js';
 
 describe('core integration workflows', () => {

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
-import type { CoreFieldState, FieldSpec, Scalar } from '@voiceflow-rn/core';
+import type { CoreFieldState, FieldSpec, Scalar } from '@shubhamnavadiya/voice-flow-core';
 import type { VoiceFlowStrings } from '../localization/strings.js';
 import type { VoiceFlowTheme } from '../theme/theme.types.js';
 import type { FieldDraftState } from '../types/sdk.types.js';

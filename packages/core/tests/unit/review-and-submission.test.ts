@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CORE_ERROR_CODES, createFormEngine } from '@voiceflow-rn/core';
+import { CORE_ERROR_CODES, createFormEngine } from '@shubhamnavadiya/voice-flow-core';
 import { REGISTRATION_SCHEMA } from '../fixtures/synthetic-schemas.js';
 
 function fillValidRegistration(engine: ReturnType<typeof createFormEngine>): void {

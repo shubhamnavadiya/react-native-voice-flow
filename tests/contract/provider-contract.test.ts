@@ -1,8 +1,11 @@
-import { REGISTRATION_SCENARIO, createMockProvider } from '@voiceflow-rn/adapter-mock';
+import {
+  REGISTRATION_SCENARIO,
+  createMockProvider,
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
 import { registerProviderContractSuite } from './provider-contract-suite.js';
 
 registerProviderContractSuite({
-  name: '@voiceflow-rn/adapter-mock',
+  name: '@shubhamnavadiya/voice-flow-adapter-mock',
   createProvider: () => createMockProvider({ scenario: REGISTRATION_SCENARIO }),
   sampleTextInput: 'My name is Alex Example',
 });

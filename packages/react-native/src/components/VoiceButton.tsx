@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, type ViewStyle } from 'react-native';
-import type { SessionState } from '@voiceflow-rn/core';
+import type { SessionState } from '@shubhamnavadiya/voice-flow-core';
 import type { VoiceFlowStrings } from '../localization/strings.js';
 import type { VoiceFlowTheme } from '../theme/theme.types.js';
 

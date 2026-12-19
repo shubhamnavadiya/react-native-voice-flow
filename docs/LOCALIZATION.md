@@ -1,6 +1,6 @@
 # Localization Guide
 
-`@voiceflow-rn/react-native` includes a lightweight, zero-dependency dictionary system:
+`@shubhamnavadiya/react-native-voice-flow` includes a lightweight, zero-dependency dictionary system:
 
 - `defaultEnglishStrings`: complete English fallback dictionary (including error-code messages).
 - `hindiExampleStrings`: sample Hindi UI override demonstrating fallback behavior.

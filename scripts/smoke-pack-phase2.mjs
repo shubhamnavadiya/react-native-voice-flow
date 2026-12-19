@@ -36,15 +36,15 @@ function packAndExtract(pkgDir, targetName) {
 }
 
 try {
-  const corePkgRoot = packAndExtract(coreDir, 'voiceflow-rn-core');
-  const mockPkgRoot = packAndExtract(mockDir, 'voiceflow-rn-adapter-mock');
+  const corePkgRoot = packAndExtract(coreDir, 'shubhamnavadiya-voice-flow-core');
+  const mockPkgRoot = packAndExtract(mockDir, 'shubhamnavadiya-voice-flow-adapter-mock');
 
   // Wire offline node_modules consumer matching real npm install layout (no network required)
   const consumerDir = join(tempDir, 'consumer');
-  const scopeDir = join(consumerDir, 'node_modules/@voiceflow-rn');
+  const scopeDir = join(consumerDir, 'node_modules/@shubhamnavadiya');
   mkdirSync(scopeDir, { recursive: true });
-  cpSync(corePkgRoot, join(scopeDir, 'core'), { recursive: true });
-  cpSync(mockPkgRoot, join(scopeDir, 'adapter-mock'), { recursive: true });
+  cpSync(corePkgRoot, join(scopeDir, 'voice-flow-core'), { recursive: true });
+  cpSync(mockPkgRoot, join(scopeDir, 'voice-flow-adapter-mock'), { recursive: true });
   cpSync(resolve(coreDir, 'node_modules/zod'), join(consumerDir, 'node_modules/zod'), {
     recursive: true,
     dereference: true,
@@ -59,8 +59,8 @@ try {
   writeFileSync(
     scriptPath,
     `
-import { createConversationController, defineSchema, CORE_PACKAGE_INFO } from '@voiceflow-rn/core';
-import { createMockProvider, REGISTRATION_SCENARIO, ADAPTER_MOCK_INFO } from '@voiceflow-rn/adapter-mock';
+import { createConversationController, defineSchema, CORE_PACKAGE_INFO } from '@shubhamnavadiya/voice-flow-core';
+import { createMockProvider, REGISTRATION_SCENARIO, ADAPTER_MOCK_INFO } from '@shubhamnavadiya/voice-flow-adapter-mock';
 
 if (CORE_PACKAGE_INFO.status !== 'core-engine-ready') throw new Error('Bad core status');
 if (ADAPTER_MOCK_INFO.status !== 'mock-ready') throw new Error('Bad mock status');
@@ -96,7 +96,7 @@ if (!sub.ok || sub.value.values.fullName !== 'Alex Example') {
 }
 await ctrl.stop();
 await ctrl.dispose();
-console.log('Phase 2 tarball smoke test passed for @voiceflow-rn/core + @voiceflow-rn/adapter-mock');
+console.log('Phase 2 tarball smoke test passed for @shubhamnavadiya/voice-flow-core + @shubhamnavadiya/voice-flow-adapter-mock');
 `,
   );
 

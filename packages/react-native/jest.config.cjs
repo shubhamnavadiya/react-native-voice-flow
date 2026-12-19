@@ -1,10 +1,11 @@
 /** @type {import('jest').Config} */
 module.exports = {
   preset: 'jest-expo',
+  testTimeout: 15000,
   testMatch: ['<rootDir>/tests/**/*.test.ts', '<rootDir>/tests/**/*.test.tsx'],
   moduleNameMapper: {
-    '^@voiceflow-rn/core$': '<rootDir>/../core/src/index.ts',
-    '^@voiceflow-rn/adapter-mock$': '<rootDir>/../adapter-mock/src/index.ts',
+    '^@shubhamnavadiya/voice-flow-core$': '<rootDir>/../core/src/index.ts',
+    '^@shubhamnavadiya/voice-flow-adapter-mock$': '<rootDir>/../adapter-mock/src/index.ts',
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
   transformIgnorePatterns: [

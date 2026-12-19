@@ -15,8 +15,8 @@ export type PackageMetadata = z.infer<typeof PACKAGE_METADATA_SCHEMA>;
 
 export const CORE_PACKAGE_INFO: PackageMetadata = Object.freeze(
   PACKAGE_METADATA_SCHEMA.parse({
-    name: '@voiceflow-rn/core',
-    version: '0.0.0',
+    name: '@shubhamnavadiya/voice-flow-core',
+    version: '0.1.0-beta.1',
     contractVersion: 1,
     status: 'core-engine-ready',
   }),

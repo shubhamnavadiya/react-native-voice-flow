@@ -4,7 +4,7 @@ import {
   createFormEngine,
   defineSchema,
   type CoreEvent,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import { REGISTRATION_SCHEMA } from '../fixtures/synthetic-schemas.js';
 
 describe('form engine and event bus', () => {

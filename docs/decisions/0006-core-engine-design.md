@@ -6,7 +6,7 @@
 
 ## Context
 
-Phase 1 implements the complete core engine inside `@voiceflow-rn/core`: schema compilation, field normalization/validation, pure reducer, session lifecycle machine, review/submission guards, typed errors, and events.
+Phase 1 implements the complete core engine inside `@shubhamnavadiya/voice-flow-core`: schema compilation, field normalization/validation, pure reducer, session lifecycle machine, review/submission guards, typed errors, and events.
 
 ## Alternatives Considered
 

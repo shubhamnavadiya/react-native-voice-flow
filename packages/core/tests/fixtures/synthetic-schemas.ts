@@ -1,4 +1,4 @@
-import { defineSchema, type FieldSpec, type FormSchema } from '@voiceflow-rn/core';
+import { defineSchema, type FieldSpec, type FormSchema } from '@shubhamnavadiya/voice-flow-core';
 
 /**
  * Strictly synthetic test fixtures. Contains zero real user, client, or production data.

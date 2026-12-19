@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import type { FormProgress } from '@voiceflow-rn/core';
+import type { FormProgress } from '@shubhamnavadiya/voice-flow-core';
 import { formatTemplate, type VoiceFlowStrings } from '../localization/strings.js';
 import type { VoiceFlowTheme } from '../theme/theme.types.js';
 

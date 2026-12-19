@@ -7,7 +7,7 @@ import {
   REVISION_CONFLICT_SCENARIO,
   SENSITIVE_FIELD_SCENARIO,
   createMockProvider,
-} from '@voiceflow-rn/adapter-mock';
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
 import {
   PROVIDER_ERROR_CODES,
   createConversationController,
@@ -16,7 +16,7 @@ import {
   type ProviderSessionContext,
   type SchedulerPort,
   type TimerHandle,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 function createFakeScheduler(): SchedulerPort & {
   advanceBy(ms: number): Promise<void>;

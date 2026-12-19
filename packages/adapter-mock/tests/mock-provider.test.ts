@@ -6,7 +6,7 @@ import {
   defineMockScenario,
   normalizeMockInput,
   parseMockScenario,
-} from '@voiceflow-rn/adapter-mock';
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
 import {
   PROVIDER_ERROR_CODES,
   createManualAbortController,
@@ -15,7 +15,7 @@ import {
   type NormalizedProviderEvent,
   type SchedulerPort,
   type TimerHandle,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 function createFakeScheduler(): SchedulerPort & {
   advanceBy(ms: number): void;
@@ -86,7 +86,7 @@ function makeContext(sessionId = 's1', generation = 0) {
   return res.value;
 }
 
-describe('@voiceflow-rn/adapter-mock', () => {
+describe('@shubhamnavadiya/voice-flow-adapter-mock', () => {
   it('validates mock scenario definitions strictly and normalizes inputs', () => {
     expect(normalizeMockInput('  My   NAME is  Alex ')).toBe('my name is alex');
     expect(parseMockScenario({ id: '', steps: [] }).ok).toBe(false);

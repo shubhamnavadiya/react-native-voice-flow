@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import type { CoreFieldState, FieldSpec, Scalar } from '@voiceflow-rn/core';
+import type { CoreFieldState, FieldSpec, Scalar } from '@shubhamnavadiya/voice-flow-core';
 import { BooleanField, EnumField } from '../fields/choice-inputs.js';
 import {
   DateField,

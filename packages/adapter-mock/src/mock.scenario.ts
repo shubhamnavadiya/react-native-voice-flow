@@ -6,7 +6,7 @@ import {
   type ProviderErrorCode,
   type Result,
   type Scalar,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 export const MOCK_SCENARIO_LIMITS = Object.freeze({
   MAX_STEPS: 50,

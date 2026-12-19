@@ -2,7 +2,7 @@
 
 ## Strategy
 
-- Expected runtime failures in both `@voiceflow-rn/core` and `ConversationController` return typed `Result<T, E>` values (`ok: true` / `ok: false`).
+- Expected runtime failures in both `@shubhamnavadiya/voice-flow-core` and `ConversationController` return typed `Result<T, E>` values (`ok: true` / `ok: false`).
 - Provider session port methods (`connect`, `sendText`, `updateContext`, `startAudio`, `stopAudio`, `dispose`) return rejected promises carrying `ProviderSdkError` (extending `VoiceFlowError`) when operations fail or are unsupported.
 - `defineSchema` and `defineMockScenario` fail fast by throwing typed configuration errors for invalid static developer definitions (`parseSchema` / `parseMockScenario` return `Result` for untrusted/dynamic inputs).
 

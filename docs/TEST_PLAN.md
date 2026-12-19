@@ -19,7 +19,7 @@
   - Phase 0: Recorded in [docs/evidence/phase-00.md](evidence/phase-00.md).
   - Phase 1: `95.18%` Stmts / `90.13%` Branch / `100%` Funcs / `97.03%` Lines across 13 test files / 51 tests (recorded in [docs/evidence/phase-01.md](evidence/phase-01.md)).
   - Phase 2: `92.44%` Stmts / `87.42%` Branch / `96.51%` Funcs / `93.90%` Lines across 18 test files / 75 tests (recorded in [docs/evidence/phase-02.md](evidence/phase-02.md)).
-  - Phase 3 (`@voiceflow-rn/react-native` Jest/RNTL v14): `87.35%` Stmts / `80.38%` Branch / `85.24%` Funcs / `89.73%` Lines across 3 test suites / 14 tests (recorded in [docs/evidence/phase-03.md](evidence/phase-03.md)).
+  - Phase 3 (`@shubhamnavadiya/react-native-voice-flow` Jest/RNTL v14): `87.35%` Stmts / `80.38%` Branch / `85.24%` Funcs / `89.73%` Lines across 3 test suites / 14 tests (recorded in [docs/evidence/phase-03.md](evidence/phase-03.md)).
 
 ## Test Fixture Rules
 

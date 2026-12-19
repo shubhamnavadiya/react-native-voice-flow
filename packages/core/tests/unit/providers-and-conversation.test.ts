@@ -21,7 +21,7 @@ import {
   type ProviderSdkError,
   type SchedulerPort,
   type TimerHandle,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 function createFakeScheduler(): SchedulerPort & {
   advanceBy(ms: number): void;

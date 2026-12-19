@@ -1,17 +1,8 @@
-# `@voiceflow-rn/core` (Provisional — Phase 1 Core Engine)
+# `@shubhamnavadiya/voice-flow-core` (`0.1.0-beta.1`)
 
-> Status: **`core-engine-ready` (not yet published to npm; provisional `@voiceflow-rn` scope).**
-> Zero React, React Native, Expo, native module, I/O, or AI provider dependencies. Only runtime dependency: `zod@4.6.7`.
+> Status: **`core-engine-ready`** (`0.1.0-beta.1`, published under `@beta` dist-tag — mock/text beta).
+> Zero React, React Native, Expo, native module, I/O, or AI provider dependencies. Only runtime dependency: `zod@4.6.7` (MIT).
 
-## Implemented in Phase 1
+Provider-independent deterministic form engine, schema validation, pure reducer, proposal envelope with replay/revision protection, explicit review confirmation, submission guards, provider contracts, and `ConversationController`.
 
-- Declarative, versioned, JSON-safe schema engine (`defineSchema`, `parseSchema`, static type inference)
-- Field engine with immutable state, defaults, clearing, confirmation, and deterministic ordering
-- Validation engine for `string`, `email`, `phone`, `number`, `integer`, `boolean`, `date`, `enum` + per-instance trusted host `ValidatorRegistry`
-- Pure deterministic reducer (`reduceFormState`) and isolated facade (`createFormEngine`)
-- Orthogonal session lifecycle state machine (`transitionSession`)
-- Strict atomic AI proposal envelope validation, bounded FIFO event deduplication, rollback on reject, and sensitive-field blocking by default
-- Explicit review confirmation and submission preparation guards with stable `idempotencyKey`
-- Instance-scoped typed event bus (`CoreEventBus`) with exception isolation and disposal cleanup
-
-See [docs/API.md](../../docs/API.md), [docs/CORE_ENGINE.md](../../docs/CORE_ENGINE.md), and runnable demo `pnpm.cmd run demo:core`.
+See repository documentation: <https://github.com/shubhamnavadiya/react-native-voice-flow#readme>

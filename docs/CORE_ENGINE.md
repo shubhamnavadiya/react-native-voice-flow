@@ -1,6 +1,6 @@
 # Core Engine Guide
 
-The `@voiceflow-rn/core` package implements a pure TypeScript, platform-independent deterministic form engine. It has **one** runtime dependency (`zod@4.6.7`) and zero dependencies on React, React Native, Expo, native modules, I/O, or AI provider SDKs.
+The `@shubhamnavadiya/voice-flow-core` package implements a pure TypeScript, platform-independent deterministic form engine. It has **one** runtime dependency (`zod@4.6.7`) and zero dependencies on React, React Native, Expo, native modules, I/O, or AI provider SDKs.
 
 ## Architecture
 

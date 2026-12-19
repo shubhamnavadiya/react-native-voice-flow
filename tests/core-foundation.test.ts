@@ -9,13 +9,13 @@ import {
   VOICE_FLOW_ERROR_CODES,
   VoiceFlowError,
   isForbiddenKey,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import { SYNTHETIC_ONBOARDING_SCHEMA, SYNTHETIC_VALID_PATCH } from './fixtures/synthetic-schema.js';
 
-describe('@voiceflow-rn/core foundation', () => {
+describe('@shubhamnavadiya/voice-flow-core foundation', () => {
   it('exports validated immutable package metadata marked core-engine-ready', () => {
-    expect(CORE_PACKAGE_INFO.name).toBe('@voiceflow-rn/core');
-    expect(CORE_PACKAGE_INFO.version).toBe('0.0.0');
+    expect(CORE_PACKAGE_INFO.name).toBe('@shubhamnavadiya/voice-flow-core');
+    expect(CORE_PACKAGE_INFO.version).toBe('0.1.0-beta.1');
     expect(CORE_PACKAGE_INFO.contractVersion).toBe(1);
     expect(CORE_PACKAGE_INFO.status).toBe('core-engine-ready');
     expect(Object.isFrozen(CORE_PACKAGE_INFO)).toBe(true);
@@ -24,7 +24,7 @@ describe('@voiceflow-rn/core foundation', () => {
   it('rejects unknown or malformed metadata fields via strict Zod schema', () => {
     expect(() =>
       PACKAGE_METADATA_SCHEMA.parse({
-        name: '@voiceflow-rn/core',
+        name: '@shubhamnavadiya/voice-flow-core',
         version: '0.0.0',
         contractVersion: 1,
         status: 'foundation-only',

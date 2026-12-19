@@ -8,7 +8,7 @@ import {
   selectMissingFields,
   selectPendingProposals,
   type FormAction,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import { REGISTRATION_SCHEMA } from '../fixtures/synthetic-schemas.js';
 
 /**

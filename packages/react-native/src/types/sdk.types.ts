@@ -14,7 +14,7 @@ import type {
   ProposalPolicy,
   ValidatorRegistryLike,
   CoreLimits,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import type { VoiceFlowStrings } from '../localization/strings.js';
 import type { VoiceFlowTheme, VoiceFlowThemeOverride } from '../theme/theme.types.js';
 

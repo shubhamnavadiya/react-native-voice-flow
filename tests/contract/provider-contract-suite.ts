@@ -7,7 +7,7 @@ import {
   projectProviderContext,
   type ConversationVoiceProvider,
   type NormalizedProviderEvent,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 export interface ProviderContractOptions {
   readonly name: string;

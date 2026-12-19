@@ -11,7 +11,7 @@ import {
   type ProviderSessionContext,
   type SchedulerPort,
   type Unsubscribe,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import { materializeMockEvent } from './mock.events.js';
 import { normalizeMockInput, type MockScenario, type MockScenarioStep } from './mock.scenario.js';
 

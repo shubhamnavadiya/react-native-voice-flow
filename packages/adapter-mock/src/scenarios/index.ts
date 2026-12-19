@@ -1,4 +1,4 @@
-import { PROVIDER_ERROR_CODES } from '@voiceflow-rn/core';
+import { PROVIDER_ERROR_CODES } from '@shubhamnavadiya/voice-flow-core';
 import { defineMockScenario } from '../mock.scenario.js';
 
 /**

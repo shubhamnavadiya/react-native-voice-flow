@@ -8,7 +8,7 @@ import {
   type PreparedSubmission,
   type Result,
   type Scalar,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import { useAppStateLifecycle } from '../lifecycle/useAppStateLifecycle.js';
 import { resolveStrings, translateErrorCode } from '../localization/strings.js';
 import { resolveTheme } from '../theme/theme.utils.js';

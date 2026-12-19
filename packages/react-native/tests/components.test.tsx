@@ -1,7 +1,10 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { REGISTRATION_SCENARIO, createMockProvider } from '@voiceflow-rn/adapter-mock';
-import { PROVIDER_ERROR_CODES, defineSchema } from '@voiceflow-rn/core';
+import {
+  REGISTRATION_SCENARIO,
+  createMockProvider,
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
+import { PROVIDER_ERROR_CODES, defineSchema } from '@shubhamnavadiya/voice-flow-core';
 import {
   ConversationPanel,
   ReviewSummary,

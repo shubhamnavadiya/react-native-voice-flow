@@ -3,8 +3,8 @@ import {
   FITNESS_ONBOARDING_SCENARIO,
   REGISTRATION_SCENARIO,
   type MockScenario,
-} from '@voiceflow-rn/adapter-mock';
-import { defineSchema, type CompiledSchema } from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
+import { defineSchema, type CompiledSchema } from '@shubhamnavadiya/voice-flow-core';
 
 export type DemoUseCaseId = 'registration' | 'fitness' | 'field-service';
 

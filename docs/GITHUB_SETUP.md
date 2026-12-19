@@ -17,13 +17,18 @@
 | `good first issue` | `#7057ff` | Scoped task suitable for new contributors                 |
 | `blocked`          | `#e4e669` | Waiting on upstream dependency, device, or owner decision |
 
-## Recommended Branch Protection (`main`)
+## Recommended Branch Protection (`main` — Solo-Maintainer Friendly)
 
-- Require a pull request before merging
 - Require status checks to pass (`Verify (ubuntu-latest)`, `Verify (windows-latest)`, `Dependency security audit`)
-- Require conversation resolution before merging
+- Require conversation resolution before merging on external PRs
 - Block force pushes and branch deletions
-- Require linear history or clean squash merges
+- **Do not** require 1+ independent approving reviews if you are the sole maintainer (prevents self-merge deadlocks); enable once a second maintainer joins
+
+## Release Environment (`npm-publish`)
+
+- Create a GitHub Environment named `npm-publish` (used by `.github/workflows/release.yml`).
+- Add **Required reviewers** (yourself) so manual workflow dispatches pause before OIDC publishing.
+- Restrict deployment branches to `main`.
 
 ## Recommended Security Settings
 

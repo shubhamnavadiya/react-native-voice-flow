@@ -1,4 +1,4 @@
-import type { NormalizedProviderEvent } from '@voiceflow-rn/core';
+import type { NormalizedProviderEvent } from '@shubhamnavadiya/voice-flow-core';
 import type { MockScenarioEvent } from './mock.scenario.js';
 
 export interface MaterializeContext {

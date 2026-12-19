@@ -1,6 +1,6 @@
 # Validation Guide
 
-Validation in `@voiceflow-rn/core` is synchronous, deterministic, and side-effect free.
+Validation in `@shubhamnavadiya/voice-flow-core` is synchronous, deterministic, and side-effect free.
 
 ## Field-Kind Policies
 

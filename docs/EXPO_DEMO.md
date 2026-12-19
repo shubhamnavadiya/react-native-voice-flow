@@ -1,6 +1,6 @@
 # Expo Demo Guide (`examples/expo-demo`)
 
-Interactive Expo SDK 58 demonstration app powered directly by `@voiceflow-rn/core`, `@voiceflow-rn/adapter-mock`, and `@voiceflow-rn/react-native`.
+Interactive Expo SDK 58 demonstration app powered directly by `@shubhamnavadiya/voice-flow-core`, `@shubhamnavadiya/voice-flow-adapter-mock`, and `@shubhamnavadiya/react-native-voice-flow`.
 
 ## Important Notices
 

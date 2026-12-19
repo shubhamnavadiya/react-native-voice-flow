@@ -47,3 +47,13 @@ Keep `@voiceflow-rn/*` as the **provisional internal workspace scope** during Ph
 ## Verification Status
 
 - Registry HTTP 404 lookups verified on 2026-12-19. Scope ownership **not** claimed.
+
+## Decision Update — 2026-12-20 (Option B Approved by Owner)
+
+Owner Shubham Navadiya explicitly selected **Option B** (verified personal npm scope, avoiding Voiceflow brand similarity) after verifying `npm whoami` → `shubhamnavadiya`:
+
+- `@shubhamnavadiya/voice-flow-core` (HTTP `404` prior to publish)
+- `@shubhamnavadiya/voice-flow-adapter-mock` (HTTP `404` prior to publish)
+- `@shubhamnavadiya/react-native-voice-flow` (HTTP `404` prior to publish)
+
+GitHub repository name remains `https://github.com/shubhamnavadiya/react-native-voice-flow`. All three packages prepared at synchronized version `0.1.0-beta.1` with `"private": true` removed for approved public beta release (`--access public --tag beta`). Root monorepo and `examples/expo-demo` remain `"private": true`.

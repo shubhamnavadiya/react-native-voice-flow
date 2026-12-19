@@ -16,7 +16,7 @@ LLM/voice model outputs are probabilistic and untrusted. Allowing partial transc
 
 ## Decision
 
-1. Use `zod` (`4.6.7`, MIT license) in `@voiceflow-rn/core` for strict runtime validation at untrusted boundaries.
+1. Use `zod` (`4.6.7`, MIT license) in `@shubhamnavadiya/voice-flow-core` for strict runtime validation at untrusted boundaries.
 2. Enforce SRS NFR-07 limits (`CORE_LIMITS`) and reject prototype-pollution keys (`__proto__`, `constructor`, `prototype`) rather than silently truncating values.
 3. Require every provider mutation to arrive as a `ProposedPatch` envelope carrying `schemaId`, `schemaVersion`, `sessionId`, `eventId`, and `baseRevision`.
 4. Never extract committed data from partial transcripts and never expose a submit action to providers.

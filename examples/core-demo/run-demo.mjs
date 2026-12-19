@@ -1,7 +1,7 @@
 import { createFormEngine, defineSchema } from '../../packages/core/dist/index.js';
 
 /**
- * Framework-independent runnable example using built @voiceflow-rn/core output.
+ * Framework-independent runnable example using built @shubhamnavadiya/voice-flow-core output.
  * Requires zero API keys, React Native, Expo, backend, microphone, or network.
  */
 const registrationSchema = defineSchema({

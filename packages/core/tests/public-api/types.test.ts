@@ -5,10 +5,10 @@ import {
   type InferFieldId,
   type InferFormValues,
   type PreparedSubmission,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 describe('public API TypeScript inference', () => {
-  it('infers static field IDs, value types, and readonly boundaries from @voiceflow-rn/core', () => {
+  it('infers static field IDs, value types, and readonly boundaries from @shubhamnavadiya/voice-flow-core', () => {
     const _compiled = defineSchema({
       id: 'typed-demo',
       version: 1,

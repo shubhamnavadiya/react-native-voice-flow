@@ -1,6 +1,6 @@
 # Components API Reference
 
-All components live in `@voiceflow-rn/react-native`, accept `theme` / `style` overrides, require no icon/font/animation libraries, and expose accessibility roles, labels, and states.
+All components live in `@shubhamnavadiya/react-native-voice-flow`, accept `theme` / `style` overrides, require no icon/font/animation libraries, and expose accessibility roles, labels, and states.
 
 - **`VoiceForm`**: Schema-driven form renderer with progress bar, draft-error warning, per-field editors, optional `renderField` custom renderer override, `header`, `footer`, and `onRequestReview`. Never starts a session on render.
 - **`FieldEditor`**: Renders `string`, `email`, `phone`, `number`, `integer`, `boolean`, `date`, or `enum` with status badge (`Required`, `Optional`, `Suggested`, `Invalid`, `Confirmed`), inline errors, proposal `Accept`/`Reject` actions, and optional-field `Clear` action.

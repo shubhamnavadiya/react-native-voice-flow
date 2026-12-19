@@ -1,6 +1,6 @@
 # State Machine Guide
 
-`@voiceflow-rn/core` maintains **two orthogonal state machines**: session lifecycle and form review/submission readiness.
+`@shubhamnavadiya/voice-flow-core` maintains **two orthogonal state machines**: session lifecycle and form review/submission readiness.
 
 ## Session Lifecycle State Machine
 

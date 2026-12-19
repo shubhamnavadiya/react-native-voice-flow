@@ -1,28 +1,32 @@
-# Release Checklist
+# Release Checklist (`v0.1.0-beta.1` Candidate)
 
-Complete every item before any public beta (`0.1.0-beta.1`) or stable release. Publishing, tagging, and pushing require **explicit owner approval**.
+Complete every item before any public beta or stable release. Publishing, tagging, and pushing require **explicit owner approval**.
 
 ## Governance & Legal
 
-- [ ] npm scope/package names verified and owned by maintainer (see [ADR-0005](decisions/0005-package-naming-and-distribution.md))
-- [ ] Draft MIT `LICENSE` and `THIRD_PARTY_NOTICES.md` reviewed and approved by owner
-- [ ] No client code, employer assets, secrets, audio, transcripts, or personal data in git history or package files
-- [ ] `README.md`, `CHANGELOG.md`, `COMPATIBILITY.md`, and `SECURITY.md` accurately state scope and limitations (mock != real voice)
+- [x] npm scope/package names verified and **owned** by maintainer (`@shubhamnavadiya`, Option B — `ADR-0005` updated)
+- [x] MIT `LICENSE` (Copyright 2026 Shubham Navadiya) and `THIRD_PARTY_NOTICES.md` confirmed by owner
+- [x] No client code, employer assets, secrets, audio, transcripts, or personal data in git history or package files (`check:secrets` + `git log` scan + `release:inspect`)
+- [x] `README.md`, `CHANGELOG.md`, `COMPATIBILITY.md`, and `SECURITY.md` accurately state scope and limitations (mock != real voice)
 
 ## Technical Quality Gates
 
-- [ ] `pnpm install --frozen-lockfile` passes on clean checkout
-- [ ] `pnpm run check` exits `0` on Linux and Windows CI
-- [ ] `pnpm run test:coverage` meets SRS NFR-04 targets (or documented maintainer exception)
-- [ ] `pnpm audit --prod --audit-level=high` reviewed with zero unresolved exploitable issues
-- [ ] GitHub Actions pinned to immutable commit SHAs where feasible
-- [ ] `pnpm -r --filter "./packages/*" exec pnpm pack --dry-run` inspected (only `dist/`, `README.md`, `LICENSE`, `package.json`)
-- [ ] Packed tarballs installed and typechecked/bundled inside an isolated temp consumer app (Phase 4+)
-- [ ] Physical device verification completed and logged for any native/voice claim
+- [x] `pnpm.cmd install --frozen-lockfile` passes on clean checkout
+- [x] `pnpm.cmd run check` exits `0` locally (CI pending owner-approved push)
+- [x] `pnpm.cmd run test:coverage` and Jest RN coverage meet SRS NFR-04 targets
+- [x] `pnpm.cmd audit --prod --audit-level=high` reviewed (`0` high/critical; `2` moderate transitive `minimatch` findings limited to `examples/expo-demo`, tracked as `B-08`)
+- [x] GitHub Actions pinned to verified immutable commit SHAs (`B-06` closed)
+- [x] `pnpm.cmd run release:pack` + `release:inspect` verified (only `dist/`, `README.md`, `LICENSE`, `package.json`; zero `workspace:*` leaks; zero `src/`)
+- [x] Packed tarballs verified in an isolated temp consumer (`release:smoke`: Node ESM + strict TS `.d.ts`)
+- [ ] Physical Android device verification completed and logged (awaiting attached device, `B-04`)
+- [ ] Real Expo demo screenshots / recording captured (`docs/assets/README.md`)
 
-## Publication Steps (Owner Only)
+## Publication Steps (Owner Only — After Approval)
 
-- [ ] Remove `"private": true` ONLY on approved, complete packages
-- [ ] Verify npm account 2FA / trusted publishing provenance setup
-- [ ] Publish dependency-first (`core`, then `adapter-mock`, then `react-native`)
-- [ ] Verify installed public registry packages and create signed GitHub tag/release
+- [x] Confirm scope ownership and remove `"private": true` ONLY on approved packages
+- [x] Authenticate locally with `npm login` (2FA required; first-time publish cannot use OIDC Trusted Publishing)
+- [x] Publish validated tarballs dependency-first (`core`, then `adapter-mock`, then `react-native`) with `--access public --tag beta`
+- [x] Verify installed public registry packages via fresh temp consumer & `npm view` / `dist-tag ls`
+- [ ] Push release commit, create tag `v0.1.0-beta.1`, and publish GitHub **pre-release**
+- [ ] Configure npm Trusted Publishing (`release.yml`, environment `npm-publish`) for `0.1.0-beta.2+`
+- [x] Update `README.md` and `docs/evidence/phase-04.md` with verified npm URLs and release URL (pending GitHub pre-release UI URL)

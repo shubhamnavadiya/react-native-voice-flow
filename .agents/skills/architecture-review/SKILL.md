@@ -11,7 +11,7 @@ description: >-
 ## Checklist
 
 1. Verify `packages/core` remains pure TypeScript with no React, React Native, Expo, native, I/O, or AI provider SDK imports. Run `pnpm run check:boundaries`.
-2. Confirm dependency inversion: adapters depend on `@voiceflow-rn/core`, never the reverse.
+2. Confirm dependency inversion: adapters depend on `@shubhamnavadiya/voice-flow-core`, never the reverse.
 3. Verify the untrusted-model invariant: provider output can only produce validated field proposals, never invoke host submission or arbitrary tools.
 4. Check for global singletons, circular dependencies, or forced state-management libraries.
 5. Verify new architectural choices have an ADR in `docs/decisions/` and an entry in `docs/DECISIONS.md`.

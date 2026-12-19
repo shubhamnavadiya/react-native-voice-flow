@@ -16,7 +16,7 @@ Conversational AI SDKs change rapidly (OpenAI Realtime, LiveKit, Pipecat, local/
 
 ## Decision
 
-Keep `@voiceflow-rn/core` pure TypeScript with zero React, React Native, Expo, native module, I/O, or AI provider dependencies. Define typed `VoiceProvider` and `ProviderSession` ports in core. Implement every provider (including `@voiceflow-rn/adapter-mock`) and the React Native binding (`@voiceflow-rn/react-native`) in separate workspace packages that depend on core.
+Keep `@shubhamnavadiya/voice-flow-core` pure TypeScript with zero React, React Native, Expo, native module, I/O, or AI provider dependencies. Define typed `VoiceProvider` and `ProviderSession` ports in core. Implement every provider (including `@shubhamnavadiya/voice-flow-adapter-mock`) and the React Native binding (`@shubhamnavadiya/react-native-voice-flow`) in separate workspace packages that depend on core.
 
 ## Reasoning
 

@@ -4,8 +4,8 @@ import {
   REVISION_CONFLICT_SCENARIO,
   REGISTRATION_SCENARIO,
   createMockProvider,
-} from '@voiceflow-rn/adapter-mock';
-import { defineSchema } from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
+import { defineSchema } from '@shubhamnavadiya/voice-flow-core';
 import { Text } from 'react-native';
 import {
   ErrorMessage,

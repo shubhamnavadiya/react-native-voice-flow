@@ -3,7 +3,7 @@ import {
   type ConversationProviderSession,
   type ConversationVoiceProvider,
   type ExtendedProviderCapabilities,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import { createMockSession, type MockProviderConfig } from './mock.session.js';
 
 export const ADAPTER_MOCK_CAPABILITIES: ExtendedProviderCapabilities = normalizeCapabilities({
@@ -16,8 +16,8 @@ export const ADAPTER_MOCK_CAPABILITIES: ExtendedProviderCapabilities = normalize
 });
 
 export interface AdapterMockInfo {
-  readonly name: '@voiceflow-rn/adapter-mock';
-  readonly version: '0.0.0';
+  readonly name: '@shubhamnavadiya/voice-flow-adapter-mock';
+  readonly version: '0.1.0-beta.1';
   readonly status: 'mock-ready';
   readonly isSimulated: true;
   readonly supportsSpeechRecognition: false;
@@ -25,8 +25,8 @@ export interface AdapterMockInfo {
 }
 
 export const ADAPTER_MOCK_INFO: AdapterMockInfo = Object.freeze({
-  name: '@voiceflow-rn/adapter-mock',
-  version: '0.0.0',
+  name: '@shubhamnavadiya/voice-flow-adapter-mock',
+  version: '0.1.0-beta.1',
   status: 'mock-ready',
   isSimulated: true,
   supportsSpeechRecognition: false,

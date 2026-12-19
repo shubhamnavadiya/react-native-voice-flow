@@ -15,8 +15,8 @@ import {
   PROVIDER_FAILURE_SCENARIO,
   REVISION_CONFLICT_SCENARIO,
   createMockProvider,
-} from '@voiceflow-rn/adapter-mock';
-import { PROVIDER_ERROR_CODES } from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
+import { PROVIDER_ERROR_CODES } from '@shubhamnavadiya/voice-flow-core';
 import {
   ConversationPanel,
   ErrorMessage,
@@ -31,7 +31,7 @@ import {
   defaultLightTheme,
   hindiExampleStrings,
   useVoiceForm,
-} from '@voiceflow-rn/react-native';
+} from '@shubhamnavadiya/react-native-voice-flow';
 import { DEMO_USE_CASES, type DemoUseCaseId } from './src/demo-configs';
 
 type DemoScreen = 'home' | 'session' | 'editor' | 'review' | 'result' | 'playground' | 'settings';

@@ -13,9 +13,9 @@
     "install:check": "expo install --check"
   },
   "dependencies": {
-    "@voiceflow-rn/adapter-mock": "workspace:*",
-    "@voiceflow-rn/core": "workspace:*",
-    "@voiceflow-rn/react-native": "workspace:*",
+    "@shubhamnavadiya/voice-flow-adapter-mock": "workspace:*",
+    "@shubhamnavadiya/voice-flow-core": "workspace:*",
+    "@shubhamnavadiya/react-native-voice-flow": "workspace:*",
     "expo": "58.1.4",
     "expo-status-bar": "58.0.6",
     "react": "19.3.0",

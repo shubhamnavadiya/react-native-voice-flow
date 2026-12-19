@@ -5,7 +5,7 @@ import {
   type CoreFieldState,
   type FieldSpec,
   type Scalar,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import { VoiceFlowContext } from '../context/VoiceFlowContext.js';
 import { translateErrorCode } from '../localization/strings.js';
 import type { FieldDraftState, VoiceFormController } from '../types/sdk.types.js';

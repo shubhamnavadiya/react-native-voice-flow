@@ -1,6 +1,6 @@
-# Mock Provider Guide (`@voiceflow-rn/adapter-mock`)
+# Mock Provider Guide (`@shubhamnavadiya/voice-flow-adapter-mock`)
 
-> **Simulation Notice:** `@voiceflow-rn/adapter-mock` is a **deterministic, zero-network text simulation**. It performs **no** speech recognition, **no** LLM inference, **no** audio capture, and **no** outbound networking.
+> **Simulation Notice:** `@shubhamnavadiya/voice-flow-adapter-mock` is a **deterministic, zero-network text simulation**. It performs **no** speech recognition, **no** LLM inference, **no** audio capture, and **no** outbound networking.
 
 ## Capabilities
 
@@ -11,7 +11,7 @@
 ## Defining Scenarios
 
 ```ts
-import { defineMockScenario, createMockProvider } from '@voiceflow-rn/adapter-mock';
+import { defineMockScenario, createMockProvider } from '@shubhamnavadiya/voice-flow-adapter-mock';
 
 const scenario = defineMockScenario({
   id: 'my-demo',

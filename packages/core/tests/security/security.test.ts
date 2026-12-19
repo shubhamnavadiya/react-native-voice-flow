@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { CORE_ERROR_CODES, CORE_LIMITS, createFormEngine, parseSchema } from '@voiceflow-rn/core';
+import {
+  CORE_ERROR_CODES,
+  CORE_LIMITS,
+  createFormEngine,
+  parseSchema,
+} from '@shubhamnavadiya/voice-flow-core';
 import { REGISTRATION_SCHEMA } from '../fixtures/synthetic-schemas.js';
 
 describe('core security regressions', () => {

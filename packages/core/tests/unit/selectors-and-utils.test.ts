@@ -13,7 +13,7 @@ import {
   selectConfirmedFields,
   selectRequiredFieldCount,
   validateFieldValue,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 import { CoreEventBus } from '../../src/events/event.bus.js';
 import {
   checkJsonSafety,

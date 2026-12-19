@@ -1,10 +1,33 @@
 {
-  "name": "@voiceflow-rn/adapter-mock",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Deterministic zero-network mock conversation provider for React Native Voice Flow (Phase 2 — provisional scope, not yet published).",
+  "name": "@shubhamnavadiya/voice-flow-adapter-mock",
+  "version": "0.1.0-beta.1",
+  "description": "Deterministic zero-network mock conversation provider for React Native Voice Flow (simulation only — no speech recognition).",
   "license": "MIT",
   "author": "Shubham Navadiya",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shubhamnavadiya/react-native-voice-flow.git",
+    "directory": "packages/adapter-mock"
+  },
+  "homepage": "https://github.com/shubhamnavadiya/react-native-voice-flow#readme",
+  "bugs": {
+    "url": "https://github.com/shubhamnavadiya/react-native-voice-flow/issues"
+  },
+  "keywords": [
+    "conversational-forms",
+    "mock-adapter",
+    "testing",
+    "simulation",
+    "typescript",
+    "voice-flow"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -18,7 +41,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
@@ -27,6 +51,6 @@
     "clean": "node ../../scripts/clean.mjs dist"
   },
   "dependencies": {
-    "@voiceflow-rn/core": "workspace:*"
+    "@shubhamnavadiya/voice-flow-core": "workspace:*"
   }
 }

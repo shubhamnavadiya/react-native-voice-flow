@@ -1,8 +1,13 @@
-import type { FormSchema, ReviewState, SessionState, VoiceProvider } from '@voiceflow-rn/core';
+import type {
+  FormSchema,
+  ReviewState,
+  SessionState,
+  VoiceProvider,
+} from '@shubhamnavadiya/voice-flow-core';
 
 export interface ReactNativePackageInfo {
-  readonly name: '@voiceflow-rn/react-native';
-  readonly version: '0.0.0';
+  readonly name: '@shubhamnavadiya/react-native-voice-flow';
+  readonly version: '0.1.0-beta.1';
   readonly status: 'sdk-ready-mock-only';
   readonly targetCompatibility: {
     readonly expoSdk: '58.x';
@@ -14,8 +19,8 @@ export interface ReactNativePackageInfo {
 }
 
 export const REACT_NATIVE_PACKAGE_INFO: ReactNativePackageInfo = Object.freeze({
-  name: '@voiceflow-rn/react-native',
-  version: '0.0.0',
+  name: '@shubhamnavadiya/react-native-voice-flow',
+  version: '0.1.0-beta.1',
   status: 'sdk-ready-mock-only',
   targetCompatibility: Object.freeze({
     expoSdk: '58.x',

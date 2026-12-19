@@ -1,7 +1,7 @@
-# Public API Reference — `@voiceflow-rn/core` (Phase 1)
+# Public API Reference — `@shubhamnavadiya/voice-flow-core` (Phase 1)
 
-> Status: **`core-engine-ready`** (`0.0.0`, `"private": true`, provisional `@voiceflow-rn` scope — not yet published to npm).
-> `@voiceflow-rn/adapter-mock` and `@voiceflow-rn/react-native` remain `foundation-only` (scheduled for Phases 2 and 3).
+> Status: **`core-engine-ready`** (`0.1.0-beta.1`, `@shubhamnavadiya/voice-flow-core`, beta prerelease).
+> `@shubhamnavadiya/voice-flow-adapter-mock` and `@shubhamnavadiya/react-native-voice-flow` remain `foundation-only` (scheduled for Phases 2 and 3).
 
 ## Error Strategy
 
@@ -65,7 +65,7 @@ Error subclasses (all extend `VoiceFlowError`): `SdkError`, `SchemaError`, `Vali
 
 ## Phase 2 Additions — Provider Abstraction & Conversation Controller
 
-### From `@voiceflow-rn/core`
+### From `@shubhamnavadiya/voice-flow-core`
 
 - **Provider Errors:** `PROVIDER_ERROR_CODES`, `ProviderSdkError`, `isRetryableProviderError`, `normalizeUnknownProviderError`
 - **Capabilities:** `normalizeCapabilities`, `assertCapability`, `ExtendedProviderCapabilities`
@@ -75,7 +75,7 @@ Error subclasses (all extend `VoiceFlowError`): `SdkError`, `SchemaError`, `Vali
 - **Scheduling & Routing:** `DEFAULT_RETRY_POLICY`, `DEFAULT_TIMEOUT_POLICY`, `createDefaultScheduler`, `resolveRetryPolicy`, `resolveTimeoutPolicy`, `computeRetryDelayMs`, `waitWithAbort`, `runWithTimeout`, `routeProviderEvent`
 - **Conversation Controller:** `createConversationController`, `ConversationController`, `ConversationSnapshot`, `ConversationControllerOptions`
 
-### From `@voiceflow-rn/adapter-mock`
+### From `@shubhamnavadiya/voice-flow-adapter-mock`
 
 - `ADAPTER_MOCK_INFO` (`status: 'mock-ready'`, `isSimulated: true`, `supportsSpeechRecognition: false`)
 - `ADAPTER_MOCK_CAPABILITIES`

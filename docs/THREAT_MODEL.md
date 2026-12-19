@@ -6,7 +6,7 @@ Last updated: **2026-12-19** (Phase 0 baseline).
 
 1. **Untrusted inputs:** AI provider responses, transcripts, tool call arguments, external JSON schemas, and HTTP request bodies.
 2. **Client boundary:** React Native / Expo app (considered public — cannot hold permanent provider secrets).
-3. **Core engine boundary:** Pure TypeScript reducer and validator (`@voiceflow-rn/core`).
+3. **Core engine boundary:** Pure TypeScript reducer and validator (`@shubhamnavadiya/voice-flow-core`).
 4. **Host backend boundary:** Owner-controlled token broker and form submission API (must independently authenticate, authorize, and validate).
 
 ## Threat Matrix
@@ -30,11 +30,11 @@ Sample schemas use synthetic data only. React Native Voice Flow is **not** certi
 
 ## Phase 1 Implementation Status
 
-Core mitigations for `T-03`, `T-04`, `T-05`, and default sensitive-field blocking (`T-07`) are now implemented and verified in `@voiceflow-rn/core` (`packages/core/tests/security/security.test.ts`, `session-and-proposals.test.ts`, `invariants.test.ts`). See [SECURITY.md](SECURITY.md). ## Phase 2 Implementation Status
+Core mitigations for `T-03`, `T-04`, `T-05`, and default sensitive-field blocking (`T-07`) are now implemented and verified in `@shubhamnavadiya/voice-flow-core` (`packages/core/tests/security/security.test.ts`, `session-and-proposals.test.ts`, `invariants.test.ts`). See [SECURITY.md](SECURITY.md). ## Phase 2 Implementation Status
 
 - `T-03` / `T-04` / `T-05`: Reinforced at the provider boundary via `validateProviderEvent()`, `routeProviderEvent()`, `activeRunId`/generation suppression, serialized `eventQueue`, and prompt-injection tests (`phase2-security.test.ts`).
 - `T-07`: `projectProviderContext()` and `projectContextUpdate()` strip sensitive field values and (by default) sensitive field definitions before passing context to any provider (`conversation-flows.test.ts` Flow 5).
-- `T-10`: `@voiceflow-rn/adapter-mock` explicitly declares `isSimulated: true`, `supportsSpeechRecognition: false`, and `audio: false`; `demo:mock` prints a clear simulation banner.
+- `T-10`: `@shubhamnavadiya/voice-flow-adapter-mock` explicitly declares `isSimulated: true`, `supportsSpeechRecognition: false`, and `audio: false`; `demo:mock` prints a clear simulation banner.
 - Remote auth (`T-01`, `T-02`) and native microphone capture (`T-06`) remain future-phase scope (Phases 3, 5, 6).
 
 ## Phase 3 Mobile-Specific Status

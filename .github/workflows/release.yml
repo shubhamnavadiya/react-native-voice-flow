@@ -1,0 +1,140 @@
+name: Release (Manual Dispatch — OIDC Trusted Publishing)
+
+# IMPORTANT:
+# - First-time publication of a brand-new npm package CANNOT use OIDC Trusted Publishing.
+#   The maintainer must publish v0.1.0-beta.1 manually once to create each package on npmjs.com,
+#   then configure Trusted Publishing on npmjs.com for subsequent releases.
+# - This workflow never runs automatically on push or tag.
+# - Protected environment "npm-publish" requires explicit maintainer approval in GitHub Settings.
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: 'Exact prerelease or release version (e.g., 0.1.0-beta.2)'
+        required: true
+        type: string
+      dist_tag:
+        description: 'npm dist-tag (beta or latest)'
+        required: true
+        default: 'beta'
+        type: choice
+        options:
+          - beta
+          - next
+          - latest
+      confirm_publish:
+        description: 'Type PUBLISH to confirm external npm publication'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-validate:
+    name: Build, Test, Pack & Inspect
+    runs-on: ubuntu-latest
+    steps:
+      - name: Guard confirmation phrase
+        if: inputs.confirm_publish != 'PUBLISH'
+        run: |
+          echo "Confirmation phrase did not match 'PUBLISH'. Aborting."
+          exit 1
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 12.29.0
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 26
+          cache: 'pnpm'
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Run full release candidate gates
+        run: pnpm run release:check
+
+      - name: Audit production dependencies (fail on high/critical)
+        run: pnpm audit --prod --audit-level=high
+
+      - name: Verify artifact versions match input
+        env:
+          EXPECTED_VERSION: ${{ inputs.release_version }}
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const m = JSON.parse(fs.readFileSync('release-artifacts/manifest.json', 'utf8'));
+            for (const a of m.artifacts) {
+              if (a.version !== process.env.EXPECTED_VERSION) {
+                throw new Error(a.name + ' version ' + a.version + ' !== ' + process.env.EXPECTED_VERSION);
+              }
+              if (a.privateFlag) {
+                throw new Error(a.name + ' still has private: true — aborting publish');
+              }
+            }
+          "
+
+      - name: Upload validated release tarballs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-artifacts
+          path: release-artifacts/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-npm:
+    name: Publish to npm (OIDC — Requires Existing Packages & Approval)
+    needs: build-and-validate
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 26
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Download validated release tarballs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-artifacts
+          path: release-artifacts
+
+      - name: Verify SHA-256 checksums
+        run: |
+          cd release-artifacts
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Publish dependency-first with provenance
+        env:
+          DIST_TAG: ${{ inputs.dist_tag }}
+          EXPECTED_VERSION: ${{ inputs.release_version }}
+        run: |
+          npm --version
+          # Dependency-first publication order:
+          # 1. @shubhamnavadiya/voice-flow-core
+          # 2. @shubhamnavadiya/voice-flow-adapter-mock
+          # 3. @shubhamnavadiya/react-native-voice-flow
+          npm publish "./release-artifacts/shubhamnavadiya-voice-flow-core-${EXPECTED_VERSION}.tgz" --access public --tag "${DIST_TAG}" --provenance
+          npm publish "./release-artifacts/shubhamnavadiya-voice-flow-adapter-mock-${EXPECTED_VERSION}.tgz" --access public --tag "${DIST_TAG}" --provenance
+          npm publish "./release-artifacts/shubhamnavadiya-react-native-voice-flow-${EXPECTED_VERSION}.tgz" --access public --tag "${DIST_TAG}" --provenance
+
+      - name: Verify published registry metadata
+        env:
+          EXPECTED_VERSION: ${{ inputs.release_version }}
+        run: |
+          npm view "@shubhamnavadiya/voice-flow-core@${EXPECTED_VERSION}" version dist-tags --json
+          npm view "@shubhamnavadiya/voice-flow-adapter-mock@${EXPECTED_VERSION}" version dist-tags --json
+          npm view "@shubhamnavadiya/react-native-voice-flow@${EXPECTED_VERSION}" version dist-tags --json

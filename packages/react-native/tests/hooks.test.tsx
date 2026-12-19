@@ -1,8 +1,11 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { AppState } from 'react-native';
 import { renderHook, act } from '@testing-library/react-native';
-import { REGISTRATION_SCENARIO, createMockProvider } from '@voiceflow-rn/adapter-mock';
-import { createConversationController, defineSchema } from '@voiceflow-rn/core';
+import {
+  REGISTRATION_SCENARIO,
+  createMockProvider,
+} from '@shubhamnavadiya/voice-flow-adapter-mock';
+import { createConversationController, defineSchema } from '@shubhamnavadiya/voice-flow-core';
 import {
   REACT_NATIVE_PACKAGE_INFO,
   VoiceFlowProvider,
@@ -239,7 +242,7 @@ describe('RN SDK hooks, ownership, and lifecycle', () => {
   });
 
   it('marks react-native package metadata honestly as mock-only SDK with unverified device support', () => {
-    expect(REACT_NATIVE_PACKAGE_INFO.name).toBe('@voiceflow-rn/react-native');
+    expect(REACT_NATIVE_PACKAGE_INFO.name).toBe('@shubhamnavadiya/react-native-voice-flow');
     expect(REACT_NATIVE_PACKAGE_INFO.status).toBe('sdk-ready-mock-only');
     expect(REACT_NATIVE_PACKAGE_INFO.testedOnDevice).toBe(false);
     expect(REACT_NATIVE_PACKAGE_INFO.targetCompatibility.newArchitecture).toBe('target-unverified');

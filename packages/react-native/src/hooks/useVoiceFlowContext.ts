@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { VoiceFlowError, VOICE_FLOW_ERROR_CODES } from '@voiceflow-rn/core';
+import { VoiceFlowError, VOICE_FLOW_ERROR_CODES } from '@shubhamnavadiya/voice-flow-core';
 import { VoiceFlowContext } from '../context/VoiceFlowContext.js';
 import type { VoiceFormController } from '../types/sdk.types.js';
 

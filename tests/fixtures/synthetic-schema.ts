@@ -1,4 +1,4 @@
-import type { FormSchema, ProposedPatch } from '@voiceflow-rn/core';
+import type { FormSchema, ProposedPatch } from '@shubhamnavadiya/voice-flow-core';
 
 /**
  * Strictly synthetic fixture schema for unit and contract tests.

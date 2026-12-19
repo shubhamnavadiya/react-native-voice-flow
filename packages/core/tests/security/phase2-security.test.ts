@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { createMockProvider, defineMockScenario } from '@voiceflow-rn/adapter-mock';
+import { createMockProvider, defineMockScenario } from '@shubhamnavadiya/voice-flow-adapter-mock';
 import {
   CORE_LIMITS,
   PROVIDER_ERROR_CODES,
   createConversationController,
   defineSchema,
   validateProviderEvent,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 const SEC_SCHEMA = defineSchema({
   id: 'sec-phase2',

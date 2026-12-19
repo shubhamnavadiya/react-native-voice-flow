@@ -6,7 +6,7 @@ import {
   defineSchema,
   parseSchema,
   resolveLimits,
-} from '@voiceflow-rn/core';
+} from '@shubhamnavadiya/voice-flow-core';
 
 describe('schema engine', () => {
   it('parses and compiles a valid schema with immutable fields and sets', () => {

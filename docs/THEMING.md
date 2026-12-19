@@ -1,6 +1,6 @@
 # Theming Guide
 
-`@voiceflow-rn/react-native` provides lightweight, zero-dependency light and dark themes (`defaultLightTheme`, `defaultDarkTheme`) and `resolveTheme(baseOrScheme, override?)`.
+`@shubhamnavadiya/react-native-voice-flow` provides lightweight, zero-dependency light and dark themes (`defaultLightTheme`, `defaultDarkTheme`) and `resolveTheme(baseOrScheme, override?)`.
 
 ## Default Light Palette
 
