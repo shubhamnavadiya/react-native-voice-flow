@@ -1,0 +1,51 @@
+{
+  "name": "react-native-voice-flow-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Provider-independent conversational AI form SDK for React Native and Expo (Phase 0 foundation)",
+  "license": "MIT",
+  "author": "Shubham Navadiya",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shubhamnavadiya/react-native-voice-flow.git"
+  },
+  "homepage": "https://github.com/shubhamnavadiya/react-native-voice-flow#readme",
+  "bugs": {
+    "url": "https://github.com/shubhamnavadiya/react-native-voice-flow/issues"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0",
+    "pnpm": ">=12.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/*\" run build",
+    "typecheck": "pnpm -r --filter \"./packages/*\" run typecheck && tsc --noEmit -p tsconfig.tests.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:contract": "vitest run tests/contract",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:repo": "node scripts/check-repo.mjs",
+    "check": "pnpm run format:check && pnpm run build && pnpm run lint && pnpm run typecheck && pnpm run check:boundaries && pnpm run check:secrets && pnpm run check:repo && pnpm run test",
+    "clean": "node scripts/clean.mjs",
+    "test:device": "node -e \"console.error('Manual physical-device checklist only (Phase 3/6). See docs/TEST_PLAN.md. Not implemented as automated check.'); process.exit(1);\""
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

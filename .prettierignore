@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+pnpm-lock.yaml
+.git/
+docs/SRS.md
+docs/ARCHITECTURE.md
+docs/RELEASE-PLAN.md
+prompts/PHASES.md
+START-HERE.md
+AGENTS.md

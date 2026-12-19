@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@voiceflow-rn/core": ["./packages/core/src/index.ts"],
+      "@voiceflow-rn/adapter-mock": ["./packages/adapter-mock/src/index.ts"],
+      "@voiceflow-rn/react-native": ["./packages/react-native/src/index.ts"]
+    }
+  },
+  "include": ["tests/**/*.ts", "vitest.config.ts"]
+}

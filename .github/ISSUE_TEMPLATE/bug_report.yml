@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a reproducible bug in React Native Voice Flow.
+title: '[Bug]: '
+labels: ['bug', 'needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove all API keys, tokens, transcripts, audio, and personal data before submitting.
+        For security vulnerabilities, use the private reporting path in `SECURITY.md` instead.
+  - type: input
+    id: sdk_version
+    attributes:
+      label: SDK version / commit SHA
+      placeholder: 'e.g. 0.0.0 (Phase 0) or commit SHA'
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js, pnpm, Expo SDK, React Native, React, and physical device (if applicable).
+      placeholder: |
+        - OS: Windows 11
+        - Node: 26.x
+        - pnpm: 12.29.0
+        - Expo / RN / React: N/A or exact versions
+        - Device / OS: e.g. Pixel / Android 15 (physical)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (secrets & personal data removed)
+      render: text
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing performed
+      placeholder: Commands or manual checks already tried

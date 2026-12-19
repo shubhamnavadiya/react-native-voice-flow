@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+credentials.json
+service-account*.json
+
+# Audio, transcripts, and local session data (NEVER commit)
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.pcm
+*.webm
+transcripts/
+recordings/
+
+# Mobile / Expo / Native
+.expo/
+.expo-shared/
+android/local.properties
+*.apk
+*.aab
+*.ipa
+
+# Logs and caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.cache/
+.turbo/
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Tarball smoke artifacts
+*.tgz
+.tmp/

@@ -1,0 +1,29 @@
+import { defineConfig } from 'vitest/config';
+import { resolve } from 'node:path';
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      '@voiceflow-rn/core': resolve(import.meta.dirname, 'packages/core/src/index.ts'),
+      '@voiceflow-rn/adapter-mock': resolve(
+        import.meta.dirname,
+        'packages/adapter-mock/src/index.ts',
+      ),
+      '@voiceflow-rn/react-native': resolve(
+        import.meta.dirname,
+        'packages/react-native/src/index.ts',
+      ),
+    },
+  },
+  test: {
+    environment: 'node',
+    include: ['tests/**/*.test.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['packages/*/src/**/*.ts'],
+      exclude: ['packages/*/src/**/*.d.ts', 'packages/*/src/contracts.ts'],
+      reporter: ['text', 'json-summary'],
+      reportsDirectory: './coverage',
+    },
+  },
+});

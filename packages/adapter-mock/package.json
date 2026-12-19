@@ -1,0 +1,32 @@
+{
+  "name": "@voiceflow-rn/adapter-mock",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic simulation provider adapter boundary for React Native Voice Flow (Phase 0 foundation — provisional scope, not yet published).",
+  "license": "MIT",
+  "author": "Shubham Navadiya",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "node ../../scripts/clean.mjs dist"
+  },
+  "dependencies": {
+    "@voiceflow-rn/core": "workspace:*"
+  }
+}

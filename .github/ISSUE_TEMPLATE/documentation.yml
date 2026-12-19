@@ -1,0 +1,22 @@
+name: Documentation Improvement
+description: Report unclear, missing, or outdated documentation.
+title: '[Docs]: '
+labels: ['documentation', 'needs-triage']
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File or URL
+      placeholder: 'e.g. docs/LOCAL_SETUP_WINDOWS.md'
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is unclear, missing, or inaccurate?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement

@@ -1,0 +1,4 @@
+packages:
+  - 'packages/*'
+  # examples/* intentionally excluded in Phase 0 until Phase 3 (Expo demo)
+  # to keep installs lightweight on 8 GB RAM hardware.

@@ -1,0 +1,38 @@
+name: Provider Adapter Request
+description: Suggest support for an AI voice or text provider adapter.
+title: '[Adapter]: '
+labels: ['adapter', 'needs-triage']
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name & official docs URL
+      placeholder: 'e.g. LiveKit — https://docs.livekit.io/...'
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Transport and capabilities
+      description: Text, audio, partial transcripts, structured tool outputs, React Native / Expo compatibility.
+    validations:
+      required: true
+  - type: textarea
+    id: auth
+    attributes:
+      label: Authentication model
+      description: How are short-lived client secrets or SDP sessions issued without embedding permanent keys in the mobile app?
+    validations:
+      required: true
+  - type: textarea
+    id: licensing
+    attributes:
+      label: SDK license and dependency footprint
+      description: License of required packages, native module requirements, New Architecture status.
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing feasibility
+      description: Can contract tests run with deterministic fixtures without paid API calls?
