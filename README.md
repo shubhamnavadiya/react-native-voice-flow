@@ -105,7 +105,11 @@ Authentic screenshots captured from the Expo SDK 58 mock demo running on a physi
 
 Additional captures: [Simulated Session (unmatched input)](docs/assets/screenshots/02-mock-conversation.jpg) · [Settings (light mode)](docs/assets/screenshots/08-settings-light-mode.jpg).
 
-**Demo Video:** Compressed walkthrough attachment pending upload to the [`v0.1.0-beta.1` GitHub pre-release](https://github.com/shubhamnavadiya/react-native-voice-flow/releases/tag/v0.1.0-beta.1) — see [docs/assets/README.md](docs/assets/README.md).
+### Demo Video (Physical Android — Mock Mode)
+
+[Watch the compressed Android demo video (`3.32 MiB`, `video/mp4`)](https://github.com/user-attachments/assets/9f7a5ba7-5f8c-438c-a00c-cb5f1adc4c8a) — embedded on the [`v0.1.0-beta.1` GitHub pre-release](https://github.com/shubhamnavadiya/react-native-voice-flow/releases/tag/v0.1.0-beta.1). _(Simulated conversation only — no real speech recognition or microphone capture.)_
+
+https://github.com/user-attachments/assets/9f7a5ba7-5f8c-438c-a00c-cb5f1adc4c8a
 
 ## Supported Features vs Planned Roadmap
 

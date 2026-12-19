@@ -21,20 +21,9 @@ All screenshots in `docs/assets/screenshots/` are **authentic physical Android c
 
 ## Demo Video (`docs/assets/demo/voice-flow-beta-demo.mp4` — Git-Ignored)
 
-- **Original local file size:** `56,154,102 bytes` (`53.55 MiB`, MP4 `ftypmp42`) — **ignored via `.gitignore`** so large raw video is never committed into Git history.
-- **`ffmpeg` is not installed** on the development workstation, so local compression must be run by the owner (or via HandBrake). Target **5–10 MB** while preserving text legibility:
-
-```powershell
-# Using ffmpeg (if installed locally or via winget install Gyan.FFmpeg):
-ffmpeg -i "docs/assets/demo/voice-flow-beta-demo.mp4" `
-  -vf "scale=720:-2" -c:v libx264 -preset slow -crf 28 `
-  -movflags +faststart -an "docs/assets/demo/voice-flow-beta-demo-compressed.mp4"
-```
-
-_(Remove `-an` if you want to keep narration audio.)_
-
-### Upload to GitHub Pre-Release
-
-1. Open `https://github.com/shubhamnavadiya/react-native-voice-flow/releases/edit/v0.1.0-beta.1`
-2. Drag and drop the compressed `voice-flow-beta-demo-compressed.mp4` into the **Attach binaries** box and click **Update release**.
-3. Copy the uploaded release-asset URL into `README.md` once published.
+- **Original local recording:** `56,154,102 bytes` (`53.55 MiB`, MP4 `ftypmp42`) — **excluded via `.gitignore`** so large raw video is never committed into Git history.
+- **Compressed public video (verified `2026-12-20`):**
+  - **Public URL (GitHub `user-attachments` embedded in `v0.1.0-beta.1` release description):** <https://github.com/user-attachments/assets/9f7a5ba7-5f8c-438c-a00c-cb5f1adc4c8a>
+  - **Verified HTTP probe:** `HTTP 302` → `HTTP 206 Partial Content` (`Content-Type: video/mp4`, exact size **`3,478,505 bytes` / `3.32 MiB`** / `3.48 MB` — ~`93.8%` smaller than original).
+  - **Pre-release page:** <https://github.com/shubhamnavadiya/react-native-voice-flow/releases/tag/v0.1.0-beta.1>
+  - **Notes:** The video was embedded directly inside the release description body rather than the **Attach binaries** release-assets box (`releases.assets.length === 0`); a second identical-size (`3,478,505 B`) URL (`https://github.com/user-attachments/assets/a8aa44c3-77c3-48c7-aeb0-de55c7f13f35`) also appears at the top of the release body and can be removed by the owner if unintended.

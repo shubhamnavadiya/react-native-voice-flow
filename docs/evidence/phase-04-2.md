@@ -5,7 +5,7 @@
 - **Repository:** `https://github.com/shubhamnavadiya/react-native-voice-flow`
 - **GitHub Pre-Release:** <https://github.com/shubhamnavadiya/react-native-voice-flow/releases/tag/v0.1.0-beta.1> (`prerelease: true`, published `2026-12-19T19:50:31Z`)
 - **Published SDK Version:** `0.1.0-beta.1` (no SDK code changes; no `0.1.0-beta.2` release needed)
-- **Git Commits:** Released tag `v0.1.0-beta.1` @ `0a4cc0f`; CI fix @ `1a77ff3` (CI run `#6` green across all 3 jobs)
+- **Git Commits:** Released tag `v0.1.0-beta.1` @ `0a4cc0f`; CI fix @ `1a77ff3` (CI run `#6` green); showcase docs @ `6ccf552` (CI run `#7` green across all 3 jobs)
 - **Phase Status:** **PARTIALLY VERIFIED ON PHYSICAL ANDROID** (6 genuine screenshots captured; device model/OS & remaining scenarios pending owner confirmation; Phase 5 NOT started)
 
 ## 1. Device & Build Metadata
@@ -24,18 +24,22 @@
 
 ## 2. Genuine Asset Inventory
 
-| Asset                                                                            | Format / Resolution | Size                         | Git Status                                                               |
-| -------------------------------------------------------------------------------- | ------------------- | ---------------------------- | ------------------------------------------------------------------------ |
-| [01-home.jpg](../assets/screenshots/01-home.jpg)                                 | JPEG `1080 × 2400`  | `464.5 KiB`                  | Ready to commit                                                          |
-| [02-mock-conversation.jpg](../assets/screenshots/02-mock-conversation.jpg)       | JPEG `1080 × 2400`  | `421.5 KiB`                  | Ready to commit                                                          |
-| [03-structured-proposals.jpg](../assets/screenshots/03-structured-proposals.jpg) | JPEG `1080 × 2400`  | `418.0 KiB`                  | Ready to commit                                                          |
-| [05-review-confirmation.jpg](../assets/screenshots/05-review-confirmation.jpg)   | JPEG `1080 × 2400`  | `249.6 KiB`                  | Ready to commit                                                          |
-| [06-success.jpg](../assets/screenshots/06-success.jpg)                           | JPEG `1080 × 2400`  | `293.8 KiB`                  | Ready to commit                                                          |
-| [08-settings-light-mode.jpg](../assets/screenshots/08-settings-light-mode.jpg)   | JPEG `1080 × 2400`  | `414.5 KiB`                  | Ready to commit                                                          |
-| `docs/assets/demo/voice-flow-beta-demo.mp4`                                      | MP4 (`ftypmp42`)    | `53.55 MiB` (`56,154,102 B`) | **Git-ignored** (compress to 5–10 MB and upload as GitHub release asset) |
+| Asset                                                                            | Format / Resolution | Size                         | Git Status                                                                                             |
+| -------------------------------------------------------------------------------- | ------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [01-home.jpg](../assets/screenshots/01-home.jpg)                                 | JPEG `1080 × 2400`  | `464.5 KiB`                  | Ready to commit                                                                                        |
+| [02-mock-conversation.jpg](../assets/screenshots/02-mock-conversation.jpg)       | JPEG `1080 × 2400`  | `421.5 KiB`                  | Ready to commit                                                                                        |
+| [03-structured-proposals.jpg](../assets/screenshots/03-structured-proposals.jpg) | JPEG `1080 × 2400`  | `418.0 KiB`                  | Ready to commit                                                                                        |
+| [05-review-confirmation.jpg](../assets/screenshots/05-review-confirmation.jpg)   | JPEG `1080 × 2400`  | `249.6 KiB`                  | Ready to commit                                                                                        |
+| [06-success.jpg](../assets/screenshots/06-success.jpg)                           | JPEG `1080 × 2400`  | `293.8 KiB`                  | Ready to commit                                                                                        |
+| [08-settings-light-mode.jpg](../assets/screenshots/08-settings-light-mode.jpg)   | JPEG `1080 × 2400`  | `414.5 KiB`                  | Ready to commit                                                                                        |
+| `docs/assets/demo/voice-flow-beta-demo.mp4`                                      | MP4 (`ftypmp42`)    | `53.55 MiB` (`56,154,102 B`) | **Git-ignored** (original uncompressed recording)                                                      |
+| Compressed demo video (hosted on GitHub)                                         | MP4 (`video/mp4`)   | `3.32 MiB` (`3,478,505 B`)   | **Verified live** at <https://github.com/user-attachments/assets/9f7a5ba7-5f8c-438c-a00c-cb5f1adc4c8a> |
 
+- **Video verification details (`2026-12-20`):**
+  - Embedded in the `v0.1.0-beta.1` release description body via GitHub `user-attachments` (`releases.assets.length === 0`; not uploaded under **Attach binaries**).
+  - Verified with `curl -L -r 0-0`: `HTTP 302` → `HTTP 206 Partial Content`, `Content-Type: video/mp4`, `Content-Range: bytes 0-0/3478505`.
+  - A duplicate identical-size (`3,478,505 B`) attachment URL (`https://github.com/user-attachments/assets/a8aa44c3-77c3-48c7-aeb0-de55c7f13f35`) also appears at the top of the release description and can be deduplicated by the owner if unintended.
 - **Privacy check on screenshots:** `02-mock-conversation.jpg` shows `You: My name is Shubham` (owner's first name, already public maintainer name). No emails, phone numbers, tokens, API keys, or personal notifications appear.
-- **Video tooling check:** Neither `ffmpeg`, `ffprobe`, `HandBrakeCLI`, nor `vlc` is installed locally; compression instructions are in [docs/assets/README.md](../assets/README.md).
 - **Optional missing screenshots (not fabricated):** `04-manual-correction.jpg`, `07-validation-error.jpg`, and a matched scripted-conversation capture.
 
 ## 3. Physical Android Verification Matrix
@@ -94,9 +98,8 @@ Configure on `npmjs.com` under **Settings / Access → Trusted Publisher → Git
 
 ## 5. Remaining Manual Actions
 
-1. Approve committing & pushing Phase 4.2 docs + 6 `.jpg` screenshots to `main` (message: `docs(beta): add physical Android demo and verification evidence`).
-2. Confirm exact physical Android device manufacturer, model, Android OS version, and Expo runtime type to fill Section 1.
-3. Compress `voice-flow-beta-demo.mp4` (`53.55 MiB` → `5–10 MB`) and attach to GitHub pre-release `v0.1.0-beta.1`.
-4. Optionally capture `04-manual-correction.jpg`, `07-validation-error.jpg`, Hindi UI view, and matched mock conversation screenshot.
-5. Configure GitHub Environment `npm-publish` and npmjs.com Trusted Publishers for `0.1.0-beta.2+`.
-6. Do **not** start Phase 5 until explicitly approved.
+1. Confirm exact physical Android device manufacturer, model, Android OS version, and Expo runtime type to fill Section 1.
+2. Optionally remove the duplicate embedded video URL (`a8aa44c3-...`) from the `v0.1.0-beta.1` release description (and/or attach the `.mp4` under **Attach binaries** for a downloadable `releases/download/v0.1.0-beta.1/...` link).
+3. Optionally capture `04-manual-correction.jpg`, `07-validation-error.jpg`, Hindi UI view, and matched mock conversation screenshot.
+4. Configure GitHub Environment `npm-publish` and npmjs.com Trusted Publishers for `0.1.0-beta.2+`.
+5. Do **not** start Phase 5 until explicitly approved.
