@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added (Phase 1 — Production-Grade Core Form Engine)
+
+- Implemented `@voiceflow-rn/core` (`status: 'core-engine-ready'`, still `private: true` and unpublished):
+  - Schema engine (`defineSchema`, `parseSchema`, static type inference, strict Zod v4 + `checkJsonSafety`, constraints, duplicate/unsafe ID checks, defaults).
+  - Validation engine for `string`, `email`, `phone` (explicit country policy, no guessing), `number`, `integer`, `boolean`, `date` (strict Gregorian leap-year ISO checks), `enum`, plus per-instance `ValidatorRegistry`.
+  - Pure deterministic reducer (`reduceFormState`), selectors, immutable snapshots (`deepFreeze` / `toSafeFrozenRecord`), and isolated `createFormEngine` facade with `ClockPort` and `IdGeneratorPort`.
+  - Orthogonal session state machine (`transitionSession`, `canTransitionSession`, `isSessionTerminal`).
+  - Strict atomic `ProposalEnvelope` validation with bounded FIFO event deduplication (200), revision/generation checks, sensitive-field blocking by default, and rollback snapshot on `rejectProposal`.
+  - Explicit review confirmation and submission preparation guards with stable `idempotencyKey`.
+  - Instance-scoped typed `CoreEventBus` with exception isolation and disposal cleanup.
+  - Consistent `Result<T, SdkError>` error strategy with `CORE_ERROR_CODES` and named error subclasses.
+- Added unit, integration (15-step registration + field-service), seeded property-based, security regression, and public API TypeScript inference tests (13 test files, 51 tests passing).
+- Added runnable core demo (`pnpm.cmd run demo:core`), deterministic benchmark (`pnpm.cmd run benchmark:core`), and isolated tarball smoke test (`pnpm.cmd run test:pack`).
+- Added docs (`CORE_ENGINE.md`, `SCHEMA_GUIDE.md`, `VALIDATION_GUIDE.md`, `STATE_MACHINE.md`, `PROPOSAL_ENGINE.md`, `SECURITY.md`), ADRs 0006–0007, and [docs/evidence/phase-01.md](docs/evidence/phase-01.md).
+
 ### Added (Phase 0 — Project Foundation & Engineering Setup)
 
 - Initialized private `pnpm` workspace monorepo (`packageManager: pnpm@12.29.0`) with strict TypeScript (`6.0.3`), ESLint (`10.17.0` + `typescript-eslint@8.76.0`), Prettier (`3.10.3`), EditorConfig, and Vitest (`5.1.2`).

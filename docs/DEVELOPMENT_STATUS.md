@@ -1,13 +1,13 @@
 # Development Status
 
-Last updated: **2026-12-19** (Phase 0 complete — all automated gates passed; pending owner review).
+Last updated: **2026-12-19** (Phase 1 complete — all automated gates, coverage, benchmark, demo, and tarball smoke tests passed; pending owner review).
 
 ## Phase Summary
 
 | Phase   | Name                                     | Status                              | Evidence                                          |
 | ------- | ---------------------------------------- | ----------------------------------- | ------------------------------------------------- |
-| Phase 0 | Project Foundation & Engineering Setup   | **Complete** (pending owner review) | [docs/evidence/phase-00.md](evidence/phase-00.md) |
-| Phase 1 | Core Schema & Deterministic Form Engine  | Not started                         | —                                                 |
+| Phase 0 | Project Foundation & Engineering Setup   | Complete (`d570da6`)                | [docs/evidence/phase-00.md](evidence/phase-00.md) |
+| Phase 1 | Core Schema & Deterministic Form Engine  | **Complete** (pending owner review) | [docs/evidence/phase-01.md](evidence/phase-01.md) |
 | Phase 2 | Provider Abstraction & Mock Adapter      | Not started                         | —                                                 |
 | Phase 3 | React Native SDK & Expo Demo             | Not started                         | —                                                 |
 | Phase 4 | Public Beta Candidate (`0.1.0-beta.1`)   | Not started                         | —                                                 |
@@ -19,14 +19,14 @@ Last updated: **2026-12-19** (Phase 0 complete — all automated gates passed; p
 
 ## Package Status
 
-| Package                      | Version | Visibility      | State                                                                            |
-| ---------------------------- | ------- | --------------- | -------------------------------------------------------------------------------- |
-| `@voiceflow-rn/core`         | `0.0.0` | `private: true` | Foundation only (contracts, `VoiceFlowError`, `CORE_LIMITS`, Zod metadata check) |
-| `@voiceflow-rn/adapter-mock` | `0.0.0` | `private: true` | Foundation only (`createSession()` throws `VF_NOT_IMPLEMENTED`)                  |
-| `@voiceflow-rn/react-native` | `0.0.0` | `private: true` | Foundation only (target peer metadata & option contracts)                        |
+| Package                      | Version | Visibility      | State                                                           |
+| ---------------------------- | ------- | --------------- | --------------------------------------------------------------- |
+| `@voiceflow-rn/core`         | `0.0.0` | `private: true` | **`core-engine-ready`** (unpublished; Phase 1 complete)         |
+| `@voiceflow-rn/adapter-mock` | `0.0.0` | `private: true` | Foundation only (`createSession()` throws `VF_NOT_IMPLEMENTED`) |
+| `@voiceflow-rn/react-native` | `0.0.0` | `private: true` | Foundation only (target peer metadata & option contracts)       |
 
-## Next Development Tasks (Phase 1 Prerequisites)
+## Next Development Tasks (Phase 2 Prerequisites)
 
-1. Owner reviews Phase 0 report, ADRs, draft MIT license, and provisional scope `@voiceflow-rn`.
-2. Owner approves proceeding to Phase 1 (`prompts/PHASES.md` Phase 1).
-3. Implement declarative schema/constraint/default validation with Zod, immutable normalized state, pure reducer, proposal validation, deduplication cache, explicit review/submit guard, property/fuzz tests, and 30-field benchmark.
+1. Owner reviews Phase 1 implementation, ADRs 0006–0007, and evidence report.
+2. Owner approves proceeding to Phase 2 (`prompts/PHASES.md` Phase 2).
+3. Implement provider session coordinator, AbortSignal cancellation, bounded retries, sanitized context projector, working deterministic `@voiceflow-rn/adapter-mock`, and expanded adapter contract suite.

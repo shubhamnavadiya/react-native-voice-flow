@@ -27,3 +27,7 @@ Last updated: **2026-12-19** (Phase 0 baseline).
 ## Security Claims Disclaimer
 
 Sample schemas use synthetic data only. React Native Voice Flow is **not** certified for HIPAA, PCI-DSS, medical devices, or identity verification.
+
+## Phase 1 Implementation Status
+
+Core mitigations for `T-03`, `T-04`, `T-05`, and default sensitive-field blocking (`T-07`) are now implemented and verified in `@voiceflow-rn/core` (`packages/core/tests/security/security.test.ts`, `session-and-proposals.test.ts`, `invariants.test.ts`). See [SECURITY.md](SECURITY.md). Remote auth (`T-01`, `T-02`) and native microphone capture (`T-06`) remain future-phase scope (Phases 3, 5, 6).

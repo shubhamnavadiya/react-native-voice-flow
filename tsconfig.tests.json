@@ -9,5 +9,5 @@
       "@voiceflow-rn/react-native": ["./packages/react-native/src/index.ts"]
     }
   },
-  "include": ["tests/**/*.ts", "vitest.config.ts"]
+  "include": ["tests/**/*.ts", "packages/*/tests/**/*.ts", "vitest.config.ts"]
 }

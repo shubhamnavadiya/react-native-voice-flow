@@ -17,11 +17,16 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['tests/**/*.test.ts'],
+    include: ['tests/**/*.test.ts', 'packages/*/tests/**/*.test.ts'],
     coverage: {
       provider: 'v8',
       include: ['packages/*/src/**/*.ts'],
-      exclude: ['packages/*/src/**/*.d.ts', 'packages/*/src/contracts.ts'],
+      exclude: [
+        'packages/*/src/**/*.d.ts',
+        'packages/*/src/contracts.ts',
+        'packages/*/src/**/*.types.ts',
+        'packages/core/src/engine/form.actions.ts',
+      ],
       reporter: ['text', 'json-summary'],
       reportsDirectory: './coverage',
     },

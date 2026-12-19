@@ -23,7 +23,7 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: {
         projectService: {
-          allowDefaultProject: ['eslint.config.mjs', 'scripts/*.mjs'],
+          allowDefaultProject: ['eslint.config.mjs', 'scripts/*.mjs', 'examples/core-demo/*.mjs'],
         },
         tsconfigRootDir: import.meta.dirname,
       },
@@ -46,7 +46,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.mjs'],
+    files: ['scripts/**/*.mjs', 'examples/core-demo/**/*.mjs'],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -60,6 +60,7 @@ export default tseslint.config(
       '@typescript-eslint/no-unsafe-argument': 'off',
       '@typescript-eslint/no-unsafe-return': 'off',
       '@typescript-eslint/restrict-template-expressions': 'off',
+      '@typescript-eslint/restrict-plus-operands': 'off',
     },
   },
   {

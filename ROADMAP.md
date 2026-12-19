@@ -4,8 +4,8 @@ Estimates are planning targets from [docs/RELEASE-PLAN.md](docs/RELEASE-PLAN.md)
 
 | Phase       | Target        | Scope                                                                                                                    | Status                                              |
 | ----------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
-| **Phase 0** | Day 1         | Monorepo foundation, toolchain ADRs, CI, security baseline, OSS docs, initial contracts                                  | Completed (pending final owner review)              |
-| **Phase 1** | Days 2–3      | Core schema validation, pure deterministic reducer, proposal envelope, revision/dedup, fuzz tests, 30-field benchmark    | Planned                                             |
+| **Phase 0** | Day 1         | Monorepo foundation, toolchain ADRs, CI, security baseline, OSS docs, initial contracts                                  | Completed (`d570da6`)                               |
+| **Phase 1** | Days 2–3      | Core schema validation, pure deterministic reducer, proposal envelope, revision/dedup, fuzz tests, 30-field benchmark    | Completed (pending owner review)                    |
 | **Phase 2** | Days 3–4      | Provider session lifecycle coordinator, sanitized context projection, working deterministic mock adapter, contract suite | Planned                                             |
 | **Phase 3** | Days 4–6      | `@voiceflow-rn/react-native` headless hook + accessible components, Expo SDK 58 demo app, RNTL v14 tests                 | Planned                                             |
 | **Phase 4** | Days 6–7      | Public beta candidate (`0.1.0-beta.1`, mock/text only), tarball smoke test, release docs & owner approval gate           | Planned                                             |

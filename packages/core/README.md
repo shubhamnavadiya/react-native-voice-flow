@@ -1,19 +1,17 @@
-# `@voiceflow-rn/core` (Provisional — Phase 0 Foundation)
+# `@voiceflow-rn/core` (Provisional — Phase 1 Core Engine)
 
-> Status: **Foundation only (not implemented for production use, not published to npm).**
-> Package scope `@voiceflow-rn` is provisional and must be verified before any public release.
+> Status: **`core-engine-ready` (not yet published to npm; provisional `@voiceflow-rn` scope).**
+> Zero React, React Native, Expo, native module, I/O, or AI provider dependencies. Only runtime dependency: `zod@4.6.7`.
 
-Pure TypeScript core package for React Native Voice Flow. Zero dependencies on React, React Native, native modules, I/O, or AI provider SDKs.
+## Implemented in Phase 1
 
-## Phase 0 Contents
+- Declarative, versioned, JSON-safe schema engine (`defineSchema`, `parseSchema`, static type inference)
+- Field engine with immutable state, defaults, clearing, confirmation, and deterministic ordering
+- Validation engine for `string`, `email`, `phone`, `number`, `integer`, `boolean`, `date`, `enum` + per-instance trusted host `ValidatorRegistry`
+- Pure deterministic reducer (`reduceFormState`) and isolated facade (`createFormEngine`)
+- Orthogonal session lifecycle state machine (`transitionSession`)
+- Strict atomic AI proposal envelope validation, bounded FIFO event deduplication, rollback on reject, and sensitive-field blocking by default
+- Explicit review confirmation and submission preparation guards with stable `idempotencyKey`
+- Instance-scoped typed event bus (`CoreEventBus`) with exception isolation and disposal cleanup
 
-- Public TypeScript contracts aligned with [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md)
-- Named `VoiceFlowError` base class and error codes
-- Safety limits aligned with SRS NFR-07 (`CORE_LIMITS`, `FORBIDDEN_KEYS`, `isForbiddenKey`)
-- Verified `zod` runtime boundary integration (`PACKAGE_METADATA_SCHEMA`, `CORE_PACKAGE_INFO`)
-
-## Planned (Phase 1)
-
-- Full declarative form schema & constraint validation
-- Pure deterministic reducer and session state machine
-- Proposal envelope validation, revision/event deduplication, and explicit review/submit invariants
+See [docs/API.md](../../docs/API.md), [docs/CORE_ENGINE.md](../../docs/CORE_ENGINE.md), and runnable demo `pnpm.cmd run demo:core`.

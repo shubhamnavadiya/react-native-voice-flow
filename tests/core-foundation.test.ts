@@ -13,11 +13,11 @@ import {
 import { SYNTHETIC_ONBOARDING_SCHEMA, SYNTHETIC_VALID_PATCH } from './fixtures/synthetic-schema.js';
 
 describe('@voiceflow-rn/core foundation', () => {
-  it('exports validated immutable package metadata marked foundation-only', () => {
+  it('exports validated immutable package metadata marked core-engine-ready', () => {
     expect(CORE_PACKAGE_INFO.name).toBe('@voiceflow-rn/core');
     expect(CORE_PACKAGE_INFO.version).toBe('0.0.0');
     expect(CORE_PACKAGE_INFO.contractVersion).toBe(1);
-    expect(CORE_PACKAGE_INFO.status).toBe('foundation-only');
+    expect(CORE_PACKAGE_INFO.status).toBe('core-engine-ready');
     expect(Object.isFrozen(CORE_PACKAGE_INFO)).toBe(true);
   });
 

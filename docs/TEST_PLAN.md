@@ -15,7 +15,9 @@
 ## Coverage Targets vs Actuals
 
 - **SRS NFR-04 Target (Phase 1+):** `>= 80%` branch coverage for core and adapters; `100%` scenario coverage for critical submission, permission, and cleanup invariants.
-- **Actual Measured Phase 0 Coverage:** Recorded in [docs/evidence/phase-00.md](evidence/phase-00.md) (never estimated or fabricated).
+- **Actual Measured Coverage:**
+  - Phase 0: Recorded in [docs/evidence/phase-00.md](evidence/phase-00.md).
+  - Phase 1: `95.18%` Stmts / `90.13%` Branch / `100%` Funcs / `97.03%` Lines across 13 test files / 51 tests (recorded in [docs/evidence/phase-01.md](evidence/phase-01.md)).
 
 ## Test Fixture Rules
 
