@@ -187,3 +187,80 @@ export {
   type FormSnapshot,
   type InternalFormState,
 } from './engine/form.state.js';
+
+// Phase 2: Provider abstraction layer
+export {
+  PROVIDER_ERROR_CODES,
+  ProviderSdkError,
+  isRetryableProviderError,
+  normalizeUnknownProviderError,
+  type ProviderErrorCode,
+  type ProviderSdkErrorOptions,
+  type SafeProviderErrorMeta,
+} from './providers/provider.errors.js';
+
+export {
+  assertCapability,
+  normalizeCapabilities,
+  type ExtendedProviderCapabilities,
+  type ProviderCapabilityKey,
+} from './providers/provider.capabilities.js';
+
+export {
+  createManualAbortController,
+  type AbortControllerLike,
+  type ConversationProviderSession,
+  type ConversationVoiceProvider,
+  type NormalizedProviderEventListener,
+  type ProviderContextUpdatePayload,
+  type ProviderSessionContext,
+  type ProviderVisibleField,
+  type RandomPort,
+  type RetryPolicy,
+  type SchedulerPort,
+  type TimeoutPolicy,
+  type TimerHandle,
+  type Unsubscribe,
+} from './providers/provider.types.js';
+
+export {
+  validateProviderEvent,
+  type NormalizedProviderEvent,
+} from './providers/provider.events.js';
+
+// Phase 2: Conversation orchestration
+export {
+  projectContextUpdate,
+  projectProviderContext,
+  type ContextProjectionOptions,
+} from './conversation/context.projector.js';
+
+export {
+  DEFAULT_RANDOM_PORT,
+  DEFAULT_RETRY_POLICY,
+  DEFAULT_TIMEOUT_POLICY,
+  computeRetryDelayMs,
+  createDefaultScheduler,
+  resolveRetryPolicy,
+  resolveTimeoutPolicy,
+  runWithTimeout,
+  waitWithAbort,
+} from './conversation/scheduler.js';
+
+export {
+  routeProviderEvent,
+  type EventRouteOutcome,
+  type EventRouterContext,
+} from './conversation/event.router.js';
+
+export {
+  createConversationController,
+  type ConversationController,
+  type ConversationControllerOptions,
+  type ConversationListener,
+  type ConversationMessage,
+  type ConversationSnapshot,
+  type ConversationWarning,
+  type InputMode,
+  type TranscriptEntry,
+} from './conversation/conversation.controller.js';

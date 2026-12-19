@@ -2,7 +2,7 @@
   "name": "@voiceflow-rn/adapter-mock",
   "version": "0.0.0",
   "private": true,
-  "description": "Deterministic simulation provider adapter boundary for React Native Voice Flow (Phase 0 foundation — provisional scope, not yet published).",
+  "description": "Deterministic zero-network mock conversation provider for React Native Voice Flow (Phase 2 — provisional scope, not yet published).",
   "license": "MIT",
   "author": "Shubham Navadiya",
   "type": "module",

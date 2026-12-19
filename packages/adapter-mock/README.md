@@ -1,6 +1,13 @@
-# `@voiceflow-rn/adapter-mock` (Provisional — Phase 0 Foundation)
+# `@voiceflow-rn/adapter-mock` (Provisional — Phase 2 Deterministic Simulation)
 
-> Status: **Foundation only (not implemented for production use, not published to npm).**
-> This package does **not** perform real speech recognition.
+> Status: **`mock-ready` (not yet published to npm; provisional `@voiceflow-rn` scope).**
+> **Explicit simulation:** Does **not** perform real speech recognition, LLM inference, audio capture, or network requests.
 
-Establishes the package boundary and explicit simulation metadata for the deterministic, zero-network mock provider scheduled for Phase 2. Calling `createFoundationMockProvider().createSession()` throws `VoiceFlowError` with code `VF_NOT_IMPLEMENTED` rather than faking behavior.
+Implements `ConversationVoiceProvider` and `ConversationProviderSession` for deterministic, zero-cost testing and demonstrations.
+
+- `createMockProvider(config?)`
+- `defineMockScenario(input)` / `parseMockScenario(input)`
+- Built-in synthetic scenarios: `REGISTRATION_SCENARIO`, `FITNESS_ONBOARDING_SCENARIO`, `FIELD_SERVICE_SCENARIO`, `SENSITIVE_FIELD_SCENARIO`, `PROVIDER_FAILURE_SCENARIO`, `REVISION_CONFLICT_SCENARIO`, `CANCELLATION_SCENARIO`.
+- Capabilities: `{ text: true, audio: false, partialTranscript: true, finalTranscript: true, structuredProposals: true, contextUpdates: true }`.
+
+See [docs/MOCK_PROVIDER.md](../../docs/MOCK_PROVIDER.md) and runnable demo `pnpm.cmd run demo:mock`.

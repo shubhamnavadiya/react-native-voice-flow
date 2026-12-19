@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added (Phase 2 — Provider Abstraction and Mock AI Engine)
+
+- Added provider abstraction layer in `@voiceflow-rn/core` (`providers/`): `ConversationVoiceProvider`, `ConversationProviderSession`, `ExtendedProviderCapabilities`, `normalizeCapabilities`, `assertCapability`, `NormalizedProviderEvent`, `validateProviderEvent`, `PROVIDER_ERROR_CODES`, `ProviderSdkError`, and pure ES2022 `createManualAbortController`.
+- Added conversation orchestration in `@voiceflow-rn/core` (`conversation/`): `projectProviderContext`, `projectContextUpdate`, `SchedulerPort` with bounded retry/jitter and cancellable `runWithTimeout`, deterministic `routeProviderEvent`, and `createConversationController` (serialized events, generation protection, duplicate-start guard, pause/resume, reconnect, manual fallback, idempotent disposal).
+- Implemented zero-network deterministic `@voiceflow-rn/adapter-mock` (`status: 'mock-ready'`, `isSimulated: true`, `supportsSpeechRecognition: false`): `createMockProvider`, `defineMockScenario`, `parseMockScenario`, `materializeMockEvent`, and 7 synthetic scenarios.
+- Added reusable capability-aware provider contract suite (`tests/contract/provider-contract-suite.ts`), unit/integration/security tests (18 test files, 75/75 passing, 20 repeated session lifecycles with zero leaked timers), `demo:mock`, `benchmark:phase2`, and Phase 2 isolated tarball smoke test.
+- Added docs (`PROVIDER_CONTRACT.md`, `PROVIDER_DEVELOPMENT_GUIDE.md`, `CONVERSATION_CONTROLLER.md`, `MOCK_PROVIDER.md`, `SESSION_LIFECYCLE.md`, `ERROR_HANDLING.md`, `RETRY_POLICY.md`), ADRs 0008–0009, and [docs/evidence/phase-02.md](docs/evidence/phase-02.md).
+
 ### Added (Phase 1 — Production-Grade Core Form Engine)
 
 - Implemented `@voiceflow-rn/core` (`status: 'core-engine-ready'`, still `private: true` and unpublished):

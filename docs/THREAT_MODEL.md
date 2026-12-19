@@ -30,4 +30,9 @@ Sample schemas use synthetic data only. React Native Voice Flow is **not** certi
 
 ## Phase 1 Implementation Status
 
-Core mitigations for `T-03`, `T-04`, `T-05`, and default sensitive-field blocking (`T-07`) are now implemented and verified in `@voiceflow-rn/core` (`packages/core/tests/security/security.test.ts`, `session-and-proposals.test.ts`, `invariants.test.ts`). See [SECURITY.md](SECURITY.md). Remote auth (`T-01`, `T-02`) and native microphone capture (`T-06`) remain future-phase scope (Phases 3, 5, 6).
+Core mitigations for `T-03`, `T-04`, `T-05`, and default sensitive-field blocking (`T-07`) are now implemented and verified in `@voiceflow-rn/core` (`packages/core/tests/security/security.test.ts`, `session-and-proposals.test.ts`, `invariants.test.ts`). See [SECURITY.md](SECURITY.md). ## Phase 2 Implementation Status
+
+- `T-03` / `T-04` / `T-05`: Reinforced at the provider boundary via `validateProviderEvent()`, `routeProviderEvent()`, `activeRunId`/generation suppression, serialized `eventQueue`, and prompt-injection tests (`phase2-security.test.ts`).
+- `T-07`: `projectProviderContext()` and `projectContextUpdate()` strip sensitive field values and (by default) sensitive field definitions before passing context to any provider (`conversation-flows.test.ts` Flow 5).
+- `T-10`: `@voiceflow-rn/adapter-mock` explicitly declares `isSimulated: true`, `supportsSpeechRecognition: false`, and `audio: false`; `demo:mock` prints a clear simulation banner.
+- Remote auth (`T-01`, `T-02`) and native microphone capture (`T-06`) remain future-phase scope (Phases 3, 5, 6).

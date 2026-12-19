@@ -33,8 +33,10 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:repo": "node scripts/check-repo.mjs",
     "demo:core": "node examples/core-demo/run-demo.mjs",
+    "demo:mock": "node examples/mock-conversation/run-mock-demo.mjs",
     "benchmark:core": "node scripts/benchmark-core.mjs",
-    "test:pack": "node scripts/smoke-pack-core.mjs",
+    "benchmark:phase2": "node scripts/benchmark-phase2.mjs",
+    "test:pack": "node scripts/smoke-pack-core.mjs && node scripts/smoke-pack-phase2.mjs",
     "check": "pnpm run format:check && pnpm run build && pnpm run lint && pnpm run typecheck && pnpm run check:boundaries && pnpm run check:secrets && pnpm run check:repo && pnpm run test",
     "clean": "node scripts/clean.mjs",
     "test:device": "node -e \"console.error('Manual physical-device checklist only (Phase 3/6). See docs/TEST_PLAN.md. Not implemented as automated check.'); process.exit(1);\""

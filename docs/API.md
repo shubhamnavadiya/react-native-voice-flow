@@ -63,6 +63,26 @@ Error subclasses (all extend `VoiceFlowError`): `SdkError`, `SchemaError`, `Vali
 
 `CoreEvent` union: `form.initialized`, `field.updated`, `field.cleared`, `field.validated`, `proposal.accepted`, `proposal.rejected`, `review.requested`, `review.confirmed`, `review.invalidated`, `submission.prepared`, `session.changed`, `session.reset`, `session.ended`, `error`.
 
+## Phase 2 Additions — Provider Abstraction & Conversation Controller
+
+### From `@voiceflow-rn/core`
+
+- **Provider Errors:** `PROVIDER_ERROR_CODES`, `ProviderSdkError`, `isRetryableProviderError`, `normalizeUnknownProviderError`
+- **Capabilities:** `normalizeCapabilities`, `assertCapability`, `ExtendedProviderCapabilities`
+- **Contracts & Ports:** `ConversationVoiceProvider`, `ConversationProviderSession`, `ProviderSessionContext`, `ProviderVisibleField`, `ProviderContextUpdatePayload`, `createManualAbortController`, `SchedulerPort`, `RandomPort`, `RetryPolicy`, `TimeoutPolicy`
+- **Normalized Events:** `NormalizedProviderEvent`, `validateProviderEvent`
+- **Context Projection:** `projectProviderContext`, `projectContextUpdate`
+- **Scheduling & Routing:** `DEFAULT_RETRY_POLICY`, `DEFAULT_TIMEOUT_POLICY`, `createDefaultScheduler`, `resolveRetryPolicy`, `resolveTimeoutPolicy`, `computeRetryDelayMs`, `waitWithAbort`, `runWithTimeout`, `routeProviderEvent`
+- **Conversation Controller:** `createConversationController`, `ConversationController`, `ConversationSnapshot`, `ConversationControllerOptions`
+
+### From `@voiceflow-rn/adapter-mock`
+
+- `ADAPTER_MOCK_INFO` (`status: 'mock-ready'`, `isSimulated: true`, `supportsSpeechRecognition: false`)
+- `ADAPTER_MOCK_CAPABILITIES`
+- `createMockProvider(config?)`, `createMockSession(config, sharedState)`
+- `defineMockScenario`, `parseMockScenario`, `normalizeMockInput`, `MOCK_SCENARIO_LIMITS`, `materializeMockEvent`
+- Built-in scenarios: `REGISTRATION_SCENARIO`, `FITNESS_ONBOARDING_SCENARIO`, `FIELD_SERVICE_SCENARIO`, `SENSITIVE_FIELD_SCENARIO`, `PROVIDER_FAILURE_SCENARIO`, `REVISION_CONFLICT_SCENARIO`, `CANCELLATION_SCENARIO`
+
 ## Phase 0 Backwards-Compatible Contracts
 
 All Phase 0 exports from `contracts.ts` (`VoiceProvider`, `ProviderSession`, `ProposedPatch`, `AbortSignalLike`, etc.), `CORE_PACKAGE_INFO`, `PACKAGE_METADATA_SCHEMA`, and `VoiceFlowError` remain exported unchanged in shape (with `CORE_PACKAGE_INFO.status === 'core-engine-ready'`).

@@ -1,7 +1,7 @@
 # React Native Voice Flow
 
-> **Status: Initial Development (Phase 1 — Core Form Engine Implemented)**
-> Packages are **not yet published to npm**. The mock provider session (Phase 2), React Native hooks/components and Expo demo app (Phase 3), and live voice adapters (Phase 5–6) are **not implemented yet**. No mock simulation is represented as real speech recognition.
+> **Status: Initial Development (Phase 2 — Provider Abstraction & Deterministic Mock Engine Implemented)**
+> Packages are **not yet published to npm**. The mock provider is a **deterministic text simulation** (no real speech recognition, LLM inference, or network calls). React Native hooks/components, Expo demo app (Phase 3), and live voice adapters (Phase 5–6) are **not implemented yet**.
 
 A provider-independent, MIT-licensed conversational AI form SDK for React Native and Expo that converts traditional forms, onboarding flows, and data-entry workflows into validated, user-confirmed voice or text conversations.
 
@@ -46,7 +46,7 @@ Core invariants:
 | Package / Area               | Provisional Name             | Status                                                                                                                            |
 | ---------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Core engine & contracts      | `@voiceflow-rn/core`         | Phase 1 implemented (`core-engine-ready`, unpublished; schema, validation, reducer, proposals, review, submission guards, events) |
-| Mock / text adapter          | `@voiceflow-rn/adapter-mock` | Phase 0 boundary only (`createSession()` throws `VF_NOT_IMPLEMENTED`; scheduled for Phase 2)                                      |
+| Mock / text adapter          | `@voiceflow-rn/adapter-mock` | Phase 2 implemented (`mock-ready`, unpublished; deterministic zero-network simulation, 7 scenarios, no real speech recognition)   |
 | React Native / Expo SDK      | `@voiceflow-rn/react-native` | Phase 0 boundary only (target compatibility metadata; scheduled for Phase 3)                                                      |
 | Expo demo app                | `examples/expo-demo`         | Deferred to Phase 3 (README only)                                                                                                 |
 | Live voice adapters & broker | Not created yet              | Planned for Phase 5–6 after feasibility spike                                                                                     |

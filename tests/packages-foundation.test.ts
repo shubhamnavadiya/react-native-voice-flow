@@ -3,15 +3,18 @@ import { ADAPTER_MOCK_INFO } from '@voiceflow-rn/adapter-mock';
 import { REACT_NATIVE_PACKAGE_INFO } from '@voiceflow-rn/react-native';
 
 describe('workspace package entrypoints', () => {
-  it('marks adapter-mock honestly as simulated foundation with no speech recognition', () => {
+  it('marks adapter-mock honestly as simulated mock-ready with no speech recognition', () => {
     expect(ADAPTER_MOCK_INFO.name).toBe('@voiceflow-rn/adapter-mock');
-    expect(ADAPTER_MOCK_INFO.status).toBe('foundation-only');
+    expect(ADAPTER_MOCK_INFO.status).toBe('mock-ready');
     expect(ADAPTER_MOCK_INFO.isSimulated).toBe(true);
     expect(ADAPTER_MOCK_INFO.supportsSpeechRecognition).toBe(false);
     expect(ADAPTER_MOCK_INFO.capabilities).toEqual({
       text: true,
       audio: false,
-      partialTranscript: false,
+      partialTranscript: true,
+      finalTranscript: true,
+      structuredProposals: true,
+      contextUpdates: true,
     });
     expect(Object.isFrozen(ADAPTER_MOCK_INFO)).toBe(true);
   });

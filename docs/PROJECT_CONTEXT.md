@@ -10,18 +10,19 @@ Provider-independent, MIT-licensed conversational AI form SDK for React Native a
 
 - `packages/core` is pure TypeScript (`zod@4.6.7` only): no React, React Native, Expo, native modules, Node I/O, or AI provider SDK imports.
 - Model/provider output is untrusted proposal data only — strict envelope, ID, revision, generation, session, type, and size validation required.
-- No automatic form submission or arbitrary tool execution by any model or partial transcript.
-- User explicitly reviews and confirms the current revision before host-only submission preparation.
-- Sensitive fields stay manual/local by default; zero default persistence or telemetry.
+- Partial transcripts never mutate fields; final transcripts never directly commit values without a validated proposal.
+- No automatic form submission or arbitrary tool execution by any model or transcript.
+- Sensitive fields stay manual/local by default and are excluded from provider context; zero default persistence or telemetry.
 - No permanent provider API keys in mobile client bundles (`EXPO_PUBLIC_*` never holds secrets).
 
 ## Current Phase & Scope
 
 - **Completed:**
   - Phase 0 — Monorepo foundation, toolchain ADRs, CI, security baseline, rules/skills, OSS docs (`d570da6`).
-  - Phase 1 — `@voiceflow-rn/core` deterministic form engine (`core-engine-ready`, pending owner review/commit).
-- **Next phase:** Phase 2 — Provider abstraction coordinator, sanitized context projector, working deterministic `@voiceflow-rn/adapter-mock`, and expanded contract suite.
-- **Not implemented yet:** Working mock session, RN hook/components, Expo demo, live voice adapters, token broker.
+  - Phase 1 — `@voiceflow-rn/core` deterministic form engine (`acbd413`).
+  - Phase 2 — Provider abstraction, conversation controller, zero-network `@voiceflow-rn/adapter-mock` with 7 scenarios, reusable contract suite (pending owner review/commit).
+- **Next phase:** Phase 3 — `@voiceflow-rn/react-native` headless hook + customizable accessible UI components + Expo SDK 58 demo app.
+- **Not implemented yet:** RN hook/components, Expo demo, live voice adapters (OpenAI/LiveKit/Pipecat), token broker.
 
 ## Environment & Versions
 
