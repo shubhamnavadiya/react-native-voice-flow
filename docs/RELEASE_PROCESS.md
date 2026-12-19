@@ -61,3 +61,24 @@ Outputs are written to the ignored `release-artifacts/` directory with `manifest
 - <https://docs.npmjs.com/trusted-publishers/>
 - <https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification/>
 - <https://docs.npmjs.com/getting-started/using-tags/>
+
+## Exact Trusted Publishing Setup (`0.1.0-beta.2+`, Owner-Only in npmjs.com UI)
+
+For each of the 3 **existing** packages on `npmjs.com`:
+
+- `https://www.npmjs.com/package/@shubhamnavadiya/voice-flow-core/access`
+- `https://www.npmjs.com/package/@shubhamnavadiya/voice-flow-adapter-mock/access`
+- `https://www.npmjs.com/package/@shubhamnavadiya/react-native-voice-flow/access`
+
+Under **Trusted Publisher → GitHub Actions**, enter:
+
+| Field                | Exact Value               |
+| -------------------- | ------------------------- |
+| Organization or user | `shubhamnavadiya`         |
+| Repository           | `react-native-voice-flow` |
+| Workflow filename    | `release.yml`             |
+| Environment name     | `npm-publish`             |
+
+Also create GitHub Environment **`npm-publish`** under **Settings → Environments** with **Required reviewers** set to `shubhamnavadiya` and deployment branch restricted to `main`.
+
+> Initial `latest` note: npm automatically sets `latest` on the very first publish of a brand-new package even with `--tag beta`. For `0.1.0-beta.2+`, `--tag beta` updates only `beta`.

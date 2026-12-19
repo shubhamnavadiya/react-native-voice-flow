@@ -1,0 +1,27 @@
+# Enforce consistent LF line endings across Linux, macOS, and Windows checkouts
+# so Prettier ("endOfLine": "lf") matches on every platform including windows-latest CI.
+* text=auto eol=lf
+
+# Windows shell scripts keep CRLF (matches .editorconfig)
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files must never undergo line-ending normalization
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.zip binary
+*.tgz binary
+*.hbc binary
+*.keystore binary
+*.jks binary

@@ -21,6 +21,7 @@ const requiredFiles = [
   'tsconfig.base.json',
   'tsconfig.tests.json',
   '.gitignore',
+  '.gitattributes',
   '.editorconfig',
   '.env.example',
   'docs/SRS.md',
