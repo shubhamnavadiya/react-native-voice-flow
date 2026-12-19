@@ -21,7 +21,7 @@ coverage/
 credentials.json
 service-account*.json
 
-# Audio, transcripts, and local session data (NEVER commit)
+# Recordings (NEVER commit large raw videos or private audio)
 *.wav
 *.mp3
 *.m4a
@@ -30,6 +30,7 @@ service-account*.json
 *.webm
 transcripts/
 recordings/
+docs/assets/demo/*.mp4
 
 # Mobile / Expo / Native
 .expo/

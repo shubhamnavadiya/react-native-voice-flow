@@ -9,8 +9,10 @@ Concise technical memory for future sessions. Authoritative specs remain [docs/S
   - Phase 1 (`acbd413`) — Core deterministic form engine.
   - Phase 2 (`962629e`) — Provider abstraction, conversation controller, zero-network mock adapter.
   - Phase 3 (`df0ab57`) — React Native SDK (`sdk-ready-mock-only`), cached external-store snapshots, 5 hooks, 9 UI components, EN/HI localization, light/dark themes, `examples/expo-demo` (7 screens, Android Hermes bundle verified).
-  - Phase 4 (`0.1.0-beta.1`) — Adopted verified personal scope `@shubhamnavadiya` (`Option B`, `ADR-0005` updated), removed `"private": true` on the 3 SDK packages only, verified `release:check` + `export:android` + `audit`, published all 3 packages manually with 2FA (`beta` and initial `latest` set to `0.1.0-beta.1`).
-- **Not implemented yet:** Live voice adapters (OpenAI/LiveKit/Pipecat), microphone/audio capture, token broker, physical device QA, GitHub pre-release UI step (`gh` unavailable locally).
+  - Phase 4 (`0.1.0-beta.1`, `0a4cc0f`) — Published all 3 packages under `@shubhamnavadiya/*` (`beta` and initial `latest` set to `0.1.0-beta.1`); GitHub pre-release live at `releases/tag/v0.1.0-beta.1`.
+  - Phase 4.1 (`1a77ff3`) — Added `.gitattributes` (`eol=lf`); CI run `#6` passed all 3 jobs (`windows-latest`, `ubuntu-latest`, `audit`).
+  - Phase 4.2 (uncommitted) — Organized 6 real `1080×2400` Android screenshots, ignored 53.55 MiB `.mp4` demo video in `.gitignore`, updated `README.md`, `COMPATIBILITY.md`, `docs/assets/README.md`, and `docs/evidence/phase-04-2.md`.
+- **Not implemented yet:** Live voice adapters (OpenAI/LiveKit/Pipecat), microphone/audio capture, token broker, full physical device scenario matrix & TalkBack QA.
 
 ## Key Technical Notes
 
