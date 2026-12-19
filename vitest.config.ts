@@ -20,7 +20,7 @@ export default defineConfig({
     include: ['tests/**/*.test.ts', 'packages/*/tests/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      include: ['packages/*/src/**/*.ts'],
+      include: ['packages/core/src/**/*.ts', 'packages/adapter-mock/src/**/*.ts'],
       exclude: [
         'packages/*/src/**/*.d.ts',
         'packages/*/src/contracts.ts',

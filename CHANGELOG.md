@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added (Phase 3 — React Native SDK, Headless Hooks, Reusable UI & Expo Demo)
+
+- Fixed referential snapshot caching inside `@voiceflow-rn/core` (`FormEngine` and `ConversationController`) required by React 19 `useSyncExternalStore`.
+- Implemented `@voiceflow-rn/react-native` (`status: 'sdk-ready-mock-only'`, still `private: true` and unpublished; required peers `react@^19.3.0`, `react-native@>=0.88.0 <0.89.0`):
+  - Hooks: `useVoiceForm` (SDK-owned + host-owned controller modes, Strict Mode safe deferred disposal, draft safety, single in-flight submission), `useVoiceField`, `useVoiceSession`, `useVoiceReview`, `useVoiceFlowContext`, plus `VoiceFlowProvider`.
+  - Lifecycle: `useAppStateLifecycle` (pause on background, never auto-resume, safe cleanup).
+  - Components: `VoiceForm`, `FieldEditor`, `ConversationPanel`, `VoiceButton` (mock simulation label, no mic), `ReviewSummary` (masked sensitive values), `ProgressIndicator`, `StatusBanner`, `ErrorMessage`, `FormActions`, plus schema-driven field editors (`string`, `email`, `phone`, `number`, `integer`, `boolean`, `date`, `enum`).
+  - Theme & Localization: `defaultLightTheme`, `defaultDarkTheme`, `resolveTheme`, `defaultEnglishStrings`, `hindiExampleStrings`, `resolveStrings`, `formatTemplate`, `translateErrorCode`.
+- Implemented 7-screen Expo SDK 58 mock demo (`examples/expo-demo/`): Home, Session, Manual Form Editor, Review & Confirm, Local Submission Result, Developer Playground, Settings — zero API keys, zero mic permissions (`android.permissions: []`).
+- Added Jest + `jest-expo@58.0.17` + RNTL `14.1.1` async test suites (3 suites, 14/14 passing; `87.35%` Stmts / `80.38%` Branch / `85.24%` Funcs).
+- Verified `expo install --check` and Android Hermes Metro export (`747` modules, `2.4MB` `.hbc`).
+- Added docs (`REACT_NATIVE_SDK.md`, `HOOKS_API.md`, `COMPONENTS_API.md`, `THEMING.md`, `ACCESSIBILITY.md`, `LOCALIZATION.md`, `EXPO_DEMO.md`), ADRs 0010–0012, and [docs/evidence/phase-03.md](docs/evidence/phase-03.md).
+
 ### Added (Phase 2 — Provider Abstraction and Mock AI Engine)
 
 - Added provider abstraction layer in `@voiceflow-rn/core` (`providers/`): `ConversationVoiceProvider`, `ConversationProviderSession`, `ExtendedProviderCapabilities`, `normalizeCapabilities`, `assertCapability`, `NormalizedProviderEvent`, `validateProviderEvent`, `PROVIDER_ERROR_CODES`, `ProviderSdkError`, and pure ES2022 `createManualAbortController`.

@@ -187,6 +187,8 @@ export function createConversationController<TSchema extends FormSchema = FormSc
   let startInFlight: Promise<Result<ConversationSnapshot, ProviderSdkError>> | undefined;
   let contextSyncInFlight = false;
   let activeRunId = 0;
+  let cachedSnapshot: ConversationSnapshot | undefined;
+  let snapshotDirty = true;
 
   // Serialize incoming provider event processing to prevent reentrant corruption.
   let eventQueue: Promise<void> = Promise.resolve();
@@ -212,7 +214,10 @@ export function createConversationController<TSchema extends FormSchema = FormSc
 
   function buildSnapshot(): ConversationSnapshot {
     const form = engine.getSnapshot();
-    return Object.freeze({
+    if (!snapshotDirty && cachedSnapshot?.form === form) {
+      return cachedSnapshot;
+    }
+    const nextSnapshot: ConversationSnapshot = Object.freeze({
       form,
       mode,
       sessionState: form.sessionState,
@@ -231,9 +236,13 @@ export function createConversationController<TSchema extends FormSchema = FormSc
       lastSyncedRevision,
       disposed,
     });
+    cachedSnapshot = nextSnapshot;
+    snapshotDirty = false;
+    return nextSnapshot;
   }
 
   function notify(): void {
+    snapshotDirty = true;
     if (listeners.size === 0) return;
     const snapshot = buildSnapshot();
     for (const listener of [...listeners]) {
@@ -914,6 +923,7 @@ export function createConversationController<TSchema extends FormSchema = FormSc
       return ok(true);
     }
     disposed = true;
+    snapshotDirty = true;
     activeRunId += 1;
     engineUnsubscribe();
     const cleanupErr = await releaseActiveSession(true);

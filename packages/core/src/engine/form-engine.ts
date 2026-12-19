@@ -93,6 +93,18 @@ export function createFormEngine<TSchema extends FormSchema = FormSchema>(
     0,
     validationOptions,
   );
+  let cachedState: InternalFormState | undefined;
+  let cachedSnapshot: FormSnapshot | undefined;
+
+  function getCachedSnapshot(): FormSnapshot {
+    if (cachedState === state && cachedSnapshot) {
+      return cachedSnapshot;
+    }
+    const next = buildFormSnapshot(state, compiledSchema);
+    cachedState = state;
+    cachedSnapshot = next;
+    return next;
+  }
 
   const bus = new CoreEventBus();
   const reduceContext = {
@@ -120,7 +132,7 @@ export function createFormEngine<TSchema extends FormSchema = FormSchema>(
     for (const event of result.value.events) {
       bus.emit(event);
     }
-    return { ok: true, value: buildFormSnapshot(state, compiledSchema) };
+    return { ok: true, value: getCachedSnapshot() };
   }
 
   function optionalTimestamp(): { readonly timestamp?: number } {
@@ -130,7 +142,7 @@ export function createFormEngine<TSchema extends FormSchema = FormSchema>(
 
   return {
     getSnapshot(): FormSnapshot {
-      return buildFormSnapshot(state, compiledSchema);
+      return getCachedSnapshot();
     },
 
     subscribe(listener: CoreEventListener): () => void {

@@ -1,7 +1,5 @@
 # Decisions Index
 
-Summary of Architecture Decision Records stored under [docs/decisions/](decisions/).
-
 | ADR                                                                   | Title                                                             | Status                                    | Date       |
 | --------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------- | ---------- |
 | [ADR-0001](decisions/0001-provider-independent-core.md)               | Provider-Independent Core Architecture                            | Accepted                                  | 2026-12-19 |
@@ -13,3 +11,6 @@ Summary of Architecture Decision Records stored under [docs/decisions/](decision
 | [ADR-0007](decisions/0007-proposal-and-normalization-policy.md)       | Proposal Envelope, Field Normalization, and Replay Protection     | Accepted                                  | 2026-12-19 |
 | [ADR-0008](decisions/0008-provider-abstraction-and-orchestration.md)  | Provider Abstraction and Conversation Orchestration Placement     | Accepted                                  | 2026-12-19 |
 | [ADR-0009](decisions/0009-retry-timeout-and-mock-determinism.md)      | Retry, Timeout, Generation Protection, and Mock Determinism       | Accepted                                  | 2026-12-19 |
+| [ADR-0010](decisions/0010-react-external-store-and-draft-safety.md)   | React External-Store Subscriptions, Ownership, and Draft Safety   | Accepted                                  | 2026-12-19 |
+| [ADR-0011](decisions/0011-rn-ui-theme-and-expo-monorepo.md)           | React Native UI, Theming, Localization, and Expo Monorepo Exports | Accepted                                  | 2026-12-19 |
+| [ADR-0012](decisions/0012-host-submission-and-idempotency.md)         | Explicit Host Submission Ownership and Idempotency                | Accepted                                  | 2026-12-19 |

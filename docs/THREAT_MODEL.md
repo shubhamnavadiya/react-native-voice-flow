@@ -36,3 +36,12 @@ Core mitigations for `T-03`, `T-04`, `T-05`, and default sensitive-field blockin
 - `T-07`: `projectProviderContext()` and `projectContextUpdate()` strip sensitive field values and (by default) sensitive field definitions before passing context to any provider (`conversation-flows.test.ts` Flow 5).
 - `T-10`: `@voiceflow-rn/adapter-mock` explicitly declares `isSimulated: true`, `supportsSpeechRecognition: false`, and `audio: false`; `demo:mock` prints a clear simulation banner.
 - Remote auth (`T-01`, `T-02`) and native microphone capture (`T-06`) remain future-phase scope (Phases 3, 5, 6).
+
+## Phase 3 Mobile-Specific Status
+
+- **App backgrounding:** `useAppStateLifecycle` pauses active sessions when `AppState` moves to `background`/`inactive` and never auto-resumes on foreground.
+- **Draft safety:** Incomplete/invalid numeric and date drafts remain visible in `drafts` and block `canConfirmReview` and `canSubmit` so stale committed values cannot be submitted silently.
+- **Submission races:** `useVoiceForm.submit()` uses `submitInFlightRef` to permit only one local in-flight call, preserves `idempotencyKey` on unchanged retries, and ignores late resolutions after unmount.
+- **Permissions:** `examples/expo-demo/app.json` declares `android.permissions: []` — zero microphone or contact permissions requested in mock mode.
+- **Sensitive display:** `ReviewSummary` masks `sensitive: true` values by default with explicit opt-in `allowSensitiveReveal` toggle.
+- **Unverified risks:** Physical Android/iOS OS background termination, TalkBack screen-reader announcements, and real native keyboard/clipboard exposure remain unverified until device QA.

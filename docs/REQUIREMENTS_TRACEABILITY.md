@@ -1,47 +1,38 @@
 # Requirements Traceability Matrix
 
-Maps [docs/SRS.md](SRS.md) requirements to implementation modules, tests, and current Phase 2 status.
+Maps [docs/SRS.md](SRS.md) requirements to implementation modules, tests, and current Phase 3 status.
 
 ## Functional Requirements
 
-| ID    | Priority | Target Phase  | Phase 2 Status              | Implementation & Verification                                                                                                                   |
-| ----- | -------- | ------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-01 | P0       | Phase 1       | Verified (Phase 1)          | `schema.validator.ts`; `schema.test.ts`                                                                                                         |
-| FR-02 | P0       | Phase 1       | Verified (Phase 1)          | `safe-data.ts`, `schema.validator.ts`; `security.test.ts`                                                                                       |
-| FR-03 | P0       | Phase 1       | Verified (Phase 1)          | `field.types.ts`, `form.reducer.ts`; `validation.test.ts`, `engine.test.ts`                                                                     |
-| FR-04 | P0       | Phase 1       | Verified (Phase 1)          | `form.selectors.ts`; `selectors-and-utils.test.ts`, `invariants.test.ts`                                                                        |
-| FR-05 | P0       | Phase 1–2     | **Implemented & Verified**  | `proposal.validator.ts`, `event.router.ts`, `conversation.controller.ts`; `session-and-proposals.test.ts`, `conversation-flows.test.ts`         |
-| FR-06 | P0       | Phase 1       | Verified (Phase 1)          | `form.reducer.ts`; `workflows.test.ts`, `conversation-flows.test.ts` (Flow 2 stale edit)                                                        |
-| FR-07 | P0       | Phase 1, 3    | Core verified (UI Ph 3)     | `form.reducer.ts`, `review.types.ts`; `review-and-submission.test.ts`                                                                           |
-| FR-08 | P0       | Phase 1       | Core verified (Host Ph 3)   | `form.reducer.ts` (`submission/prepare`); `review-and-submission.test.ts`                                                                       |
-| FR-09 | P0       | Phase 1–2     | **Implemented & Verified**  | `session.machine.ts`, `conversation.controller.ts`; `providers-and-conversation.test.ts`, `phase2-lifecycle-coverage.test.ts`                   |
-| FR-10 | P0       | Phase 2       | **Implemented & Verified**  | `@voiceflow-rn/adapter-mock` (`createMockProvider`, 7 scenarios); `mock-provider.test.ts`, `conversation-flows.test.ts` (no-network spy)        |
-| FR-11 | P0       | Phase 3       | Boundary only               | `packages/react-native` option/status contracts (hooks/UI in Phase 3)                                                                           |
-| FR-12 | P0       | Phase 0–2     | **Implemented & Verified**  | `provider.errors.ts`, `sdk-error.ts`, `error.codes.ts`; unit & lifecycle tests                                                                  |
-| FR-13 | P1       | Phase 6       | Not started                 | Native mic lifecycle requires Phase 5 spike + physical Android device (mock != real voice)                                                      |
-| FR-14 | P1       | Phase 6       | Partial (contract/sim only) | Transcript isolation verified on mock events (`event.router.ts`); live provider mapping deferred to Phase 6                                     |
-| FR-15 | P1       | Phase 5       | Documented only             | Token broker design in `THREAT_MODEL.md` & `.env.example`                                                                                       |
-| FR-16 | P1       | Phase 2, 6    | **Core/Mock Verified**      | `scheduler.ts` (`computeRetryDelayMs`, `runWithTimeout`), `conversation.controller.ts`; Flow 3 retry exhaustion (live network tests in Phase 6) |
-| FR-17 | P1       | Phase 2       | **Implemented & Verified**  | `provider.capabilities.ts`, `provider.types.ts`, `tests/contract/provider-contract-suite.ts`                                                    |
-| FR-18 | P1       | Phase 1, 2, 5 | **Core/Context Verified**   | `context.projector.ts` omits sensitive definitions & values; `conversation-flows.test.ts` Flow 5 (storage opt-in Ph 5+)                         |
-| FR-19 | P2       | Phase 7       | Not started                 | Optional RHF bridge                                                                                                                             |
-| FR-20 | P2       | Phase 7       | Not started                 | Additional verified adapters                                                                                                                    |
-| FR-21 | P2       | Phase 7       | Not started                 | Conditional visibility/cross-field validation                                                                                                   |
-| FR-22 | P2       | Phase 7       | Not started                 | Optional encrypted host persistence                                                                                                             |
+| ID        | Priority | Target Phase | Phase 3 Status             | Implementation & Verification                                                                                     |
+| --------- | -------- | ------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| FR-01..05 | P0       | Phase 1–2    | Verified (Phases 1–2)      | `@voiceflow-rn/core` schema, validation, proposals, reducer                                                       |
+| FR-06     | P0       | Phase 1, 3   | **Implemented & Verified** | `FieldEditor`, `VoiceForm`, `useVoiceForm`; `components.test.tsx`, `coverage-and-edge-cases.test.tsx`             |
+| FR-07     | P0       | Phase 1, 3   | **Implemented & Verified** | `ReviewSummary`, `useVoiceReview`, draft guard; `components.test.tsx`                                             |
+| FR-08     | P0       | Phase 1, 3   | **Implemented & Verified** | `useVoiceForm.submit()` (single in-flight, idempotency key preserved on retry); `components.test.tsx`             |
+| FR-09     | P0       | Phase 1–3    | **Implemented & Verified** | `useAppStateLifecycle`, `useVoiceSession`, cached snapshots; `hooks.test.tsx`, `coverage-and-edge-cases.test.tsx` |
+| FR-10     | P0       | Phase 2–3    | **Implemented & Verified** | `@voiceflow-rn/adapter-mock` + `ConversationPanel` mock notice + `VoiceButton`                                    |
+| FR-11     | P0       | Phase 3      | **Implemented & Verified** | 5 headless hooks + 9 accessible components + two isolated instances (`hooks.test.tsx`)                            |
+| FR-12     | P0       | Phase 0–3    | **Implemented & Verified** | `ErrorMessage`, `StatusBanner`, `translateErrorCode` safe error mapping                                           |
+| FR-13..15 | P1       | Phase 5–6    | Not started                | Live voice, native mic lifecycle, and token broker deferred                                                       |
+| FR-16     | P1       | Phase 2, 6   | Core/mock verified         | Bounded retries tested in Phase 2                                                                                 |
+| FR-17     | P1       | Phase 2      | Verified                   | Provider contract suite (`tests/contract/provider-contract-suite.ts`)                                             |
+| FR-18     | P1       | Phase 1–3, 5 | Core/RN privacy done       | Sensitive fields masked in `ReviewSummary`, excluded from provider context; storage opt-in Ph 5+                  |
+| FR-19..22 | P2       | Phase 7      | Not started                | Future expansion                                                                                                  |
 
 ## Non-Functional Requirements
 
-| ID     | Phase 2 Status                   | Evidence / Notes                                                                                                       |
-| ------ | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| NFR-01 | **Verified**                     | Strict TS 6.0.3, ESLint `no-restricted-imports`, `check:boundaries`, `public-api/types.test.ts`                        |
-| NFR-02 | **Measured — Well Under Target** | Phase 2 30-field `context.project` `0.2413 ms` p95, `controller.snapshot` `0.0094 ms` p95; see `evidence/phase-02.md`  |
-| NFR-03 | Implemented (CI not pushed)      | `.github/workflows/ci.yml`                                                                                             |
-| NFR-04 | **Verified — Exceeds Target**    | V8 coverage: `92.44%` Stmts / `87.42%` Branch / `96.51%` Funcs / `93.90%` Lines (18 files, 75/75 passed)               |
-| NFR-05 | **Core/Mock 20-loop verified**   | 20 repeated session lifecycles with `0` leaked timers (`conversation-flows.test.ts`); native audio deferred to Phase 6 |
-| NFR-06 | **Verified**                     | `fetch` spies in `mock-provider.test.ts` & `conversation-flows.test.ts`; zero telemetry; `check:secrets` passed        |
-| NFR-07 | **Implemented & Verified**       | `CORE_LIMITS` & `MOCK_SCENARIO_LIMITS` enforced at schema, context, event, proposal, and scenario boundaries           |
-| NFR-08 | Deferred to Phase 3              | Accessibility rules in `.agents/rules/react-native.md`                                                                 |
-| NFR-09 | Documented honestly              | [docs/COMPATIBILITY.md](COMPATIBILITY.md)                                                                              |
-| NFR-10 | Verified (Phase 2 deps)          | Zero new dependencies added; `pnpm audit --prod --audit-level=high` = 0 vulnerabilities                                |
-| NFR-11 | **Verified**                     | Windows-native only; no WSL, Docker, emulator, or paid spend                                                           |
-| NFR-12 | **Phase 2 tarball smoke pass**   | `pnpm.cmd run test:pack` verified packed `core` + `adapter-mock` tarballs in isolated temp consumer                    |
+| ID     | Phase 3 Status                          | Evidence / Notes                                                                                       |
+| ------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| NFR-01 | **Verified**                            | Strict TS 6.0.3, RN 0.88 strict TS API, ESLint boundaries, zero `react-native/Libraries/*`             |
+| NFR-02 | Verified (Node host)                    | Phase 1–2 benchmarks well under 50 ms p95; Hermes device profiling pending                             |
+| NFR-03 | Implemented (CI not pushed)             | `.github/workflows/ci.yml`                                                                             |
+| NFR-04 | **Verified — Exceeds Targets**          | Core/Mock Vitest: `92.44%`/`87.42%`/`96.51%`; RN Jest: `87.35%`/`80.38%`/`85.24%`                      |
+| NFR-05 | **20-cycle RN disposal verified**       | 20 mount/start/unmount cycles disposed cleanly (`coverage-and-edge-cases.test.tsx`); native audio Ph 6 |
+| NFR-06 | **Verified**                            | Zero network in mock/tests, `EXPO_NO_TELEMETRY=1`, `check:secrets` passed                              |
+| NFR-07 | Verified                                | `CORE_LIMITS` & `MOCK_SCENARIO_LIMITS` enforced                                                        |
+| NFR-08 | **RN controls done; device QA pending** | Labels/roles/states/non-color cues implemented; TalkBack & VoiceOver **not tested on device**          |
+| NFR-09 | Documented honestly                     | [docs/COMPATIBILITY.md](COMPATIBILITY.md) (Android bundle passed; device untested)                     |
+| NFR-10 | Verified                                | `pnpm audit --prod --audit-level=high` reviewed; `allowBuilds` denies `@parcel/watcher` script         |
+| NFR-11 | **Verified**                            | Windows-native only; no WSL, Docker, emulator, or paid EAS builds                                      |
+| NFR-12 | Docs & export verified                  | `expo install --check` + `expo export --platform android` + `pnpm pack --dry-run`                      |

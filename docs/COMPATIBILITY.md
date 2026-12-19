@@ -1,37 +1,28 @@
 # Compatibility Matrix
 
-This file strictly separates **verified/tested** environments from **intended targets** and **untested** platforms. Do not claim support until verified with recorded evidence.
+Strictly separates **verified/tested** environments from **not tested** and **planned** targets.
 
-## Verified in Phase 0 (2026-12-19)
+## Verified (2026-12-19)
 
-| Target                           | Version                           | Status                                     | Notes                                       |
-| -------------------------------- | --------------------------------- | ------------------------------------------ | ------------------------------------------- |
-| Windows (native PowerShell 5.1)  | `26100.10248`                     | Tested / Pass (see `evidence/phase-00.md`) | Pure TS/Node checks only; use `pnpm.cmd`    |
-| Node.js LTS                      | `v26.12.1`                        | Tested / Pass                              | Active LTS ("Lithium")                      |
-| pnpm                             | `12.29.0`                         | Tested / Pass                              | Pinned in `packageManager`                  |
-| TypeScript                       | `6.0.3`                           | Tested / Pass                              | Strict config + declarations                |
-| Vitest                           | `5.1.2`                           | Tested / Pass                              | Pure TS unit & contract foundation          |
-| Zod                              | `4.6.7`                           | Tested / Pass                              | Boundary validation in `@voiceflow-rn/core` |
-| GitHub Actions (Linux + Windows) | `ubuntu-latest`, `windows-latest` | Configured / Not yet run remotely          | Awaits owner-approved push                  |
+| Target                            | Version                           | Status                        | Evidence                                                          |
+| --------------------------------- | --------------------------------- | ----------------------------- | ----------------------------------------------------------------- |
+| Windows PowerShell 5.1            | `26100.10248`                     | Tested / Pass                 | Phases 0–3 (`pnpm.cmd`)                                           |
+| Node.js LTS                       | `v26.12.1`                        | Tested / Pass                 | Phases 0–3                                                        |
+| pnpm                              | `12.29.0`                         | Tested / Pass                 | `pnpm.cmd install --frozen-lockfile`                              |
+| TypeScript                        | `6.0.3`                           | Tested / Pass                 | Strict builds across all 3 packages + Expo demo                   |
+| Vitest                            | `5.1.2`                           | Tested / Pass                 | 18 test files, 75/75 passed                                       |
+| Jest + `jest-expo` + RNTL         | `30.5.2` / `58.0.17` / `14.1.1`   | Tested / Pass                 | 3 test suites, 14/14 passed                                       |
+| Expo SDK (`expo install --check`) | `58.1.4`                          | Tested / Pass                 | `Dependencies are up to date`                                     |
+| Expo Android Hermes Metro export  | RN `0.88.2`, React `19.3.0`       | Tested / Pass (bundle only)   | 747 modules -> `2.4MB` `.hbc` (does **not** verify device launch) |
+| GitHub Actions (Linux + Windows)  | `ubuntu-latest`, `windows-latest` | Configured / Not run remotely | Awaits owner-approved push                                        |
 
-## Intended Targets — NOT Yet Tested or Implemented
+## NOT Yet Tested / Unverified
 
-| Target                           | Planned Version                         | Status                              | Phase                                   |
-| -------------------------------- | --------------------------------------- | ----------------------------------- | --------------------------------------- |
-| Expo SDK                         | `58.1.4`                                | Target — Not tested                 | Phase 3                                 |
-| React Native                     | `0.88.2`                                | Target — Not tested                 | Phase 3                                 |
-| React                            | `19.3.0`                                | Target — Not tested                 | Phase 3                                 |
-| React Native New Architecture    | Enabled default in RN 0.88              | Target — Unverified                 | Phase 3 / Phase 6                       |
-| Expo Go (mock only)              | SDK 58                                  | Not tested                          | Phase 3                                 |
-| Expo Development Build (Android) | API 37 compile / API 36 target / JDK 17 | Not tested                          | Phase 3 / Phase 6                       |
-| Physical Android Device          | USB ADB                                 | Not tested                          | Phase 3 / Phase 6                       |
-| React Native CLI                 | `0.88.x`                                | Not tested                          | Phase 9                                 |
-| Physical iOS Device              | Xcode 26.4+ / iOS 27                    | Not tested (unavailable on Windows) | Phase 9 (requires macOS / approved EAS) |
-| Live AI Voice Providers          | OpenAI Realtime / LiveKit / Pipecat     | Not implemented                     | Phase 5–6+                              |
-
-## Explicitly Unsupported / Out of Scope
-
-- WSL, Docker, or Android emulator workflows (project targets Windows-native + physical devices)
-- Real speech recognition claims in `@voiceflow-rn/adapter-mock`
-- TypeScript `7.x` with current `typescript-eslint@8.76.0` (peer capped at `<6.1.0`)
-- Universal React Native version compatibility claims
+| Target                                  | Planned Version                     | Status                                             |
+| --------------------------------------- | ----------------------------------- | -------------------------------------------------- |
+| Physical Android Device (USB ADB)       | API 24+ (compile 37 / target 36)    | **Not tested** (no device attached during Phase 3) |
+| Android TalkBack / Font Scaling QA      | Physical Android                    | **Not tested**                                     |
+| React Native New Architecture (runtime) | Enabled default in RN 0.88          | **Target — Unverified on device**                  |
+| Physical iOS Device / VoiceOver         | Xcode 26.4+ / iOS 27                | **Not tested** (macOS unavailable on Windows)      |
+| React Native CLI                        | `0.88.x`                            | **Not tested**                                     |
+| Live AI Voice Providers                 | OpenAI Realtime / LiveKit / Pipecat | **Not implemented** (Phase 5–6+)                   |

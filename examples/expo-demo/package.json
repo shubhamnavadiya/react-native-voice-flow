@@ -1,0 +1,28 @@
+{
+  "name": "voiceflow-expo-demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local Expo SDK 58 mock demonstration app for React Native Voice Flow (no real voice or API keys).",
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "export:android": "expo export --platform android --output-dir dist-android",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "install:check": "expo install --check"
+  },
+  "dependencies": {
+    "@voiceflow-rn/adapter-mock": "workspace:*",
+    "@voiceflow-rn/core": "workspace:*",
+    "@voiceflow-rn/react-native": "workspace:*",
+    "expo": "58.1.4",
+    "expo-status-bar": "58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "typescript": "6.0.3"
+  }
+}

@@ -225,8 +225,12 @@ describe('provider abstraction and conversation units', () => {
     // Manual-only (no provider)
     const manualOnly = createConversationController({ schema: DEMO_SCHEMA, sessionId: 'm1' });
     expect(manualOnly.getSnapshot().mode).toBe('manual');
+    // Referential snapshot stability required for React useSyncExternalStore
+    const snapBefore = manualOnly.getSnapshot();
+    expect(manualOnly.getSnapshot()).toBe(snapBefore);
     const startManual = await manualOnly.start();
     expect(startManual.ok).toBe(false);
+    expect(manualOnly.getSnapshot()).not.toBe(snapBefore);
     expect(manualOnly.setField('fullName', 'Manual User').ok).toBe(true);
     expect(manualOnly.requestReview().ok).toBe(true);
     expect(manualOnly.confirmReview().ok).toBe(true);
